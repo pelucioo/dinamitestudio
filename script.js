@@ -75,7 +75,7 @@ carouselPosts.projects.push({
   ]
 });
 carouselPosts.projects.push({
-  title:'RCS — Tattoo Flash', description:'Old-school tattoo flash illustrations.',
+  title:'Tattoo Flash', description:'Old-school tattoo flash illustrations.',
   image:'assets/projects/rcs-flash/capa.webp', fullImage:'assets/projects/rcs-flash/capa.webp',
   alt:'Old-school tattoo flash on textured paper: Sueca pin-up, tongue with four aces, flaming bull skull, the RCS monogram and the Dinamite Studio logo.',
   background:'#e2ddda', lightBackground:true, paperBackground:true,
@@ -112,7 +112,7 @@ carouselPosts.projects.push({
   ]
 });
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
-const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','RCS — Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
+const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
 carouselPosts.projects.sort((a,b) => {
   const ia = projectOrder.indexOf(a.title), ib = projectOrder.indexOf(b.title);
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -133,7 +133,7 @@ carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
   .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Client feedback','@REP_GRINGA','@DJPIERREBOM'][index]}))
   .filter(post => post.quote);
 carouselPosts.feedback.push({
-  image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Tiger Slap',
+  image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Alessandro - Tiger Slap',
   alt:'Tiger Slap logo: orange and black circle with mirrored tiger faces and white eyes.',
   fullArtwork:true, longQuote:true,
   quote:`We were incredibly lucky to find Pedro Lucas Silva de Araújo (Pelucio) to design our band's logo. After speaking with many different artists, he came along at exactly the right moment and helped us move forward with confidence after what had become a rather confusing search.
