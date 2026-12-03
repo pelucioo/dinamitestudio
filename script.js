@@ -99,8 +99,20 @@ carouselPosts.projects.push({
     {src:'assets/projects/nuhnik/monograma.webp',alt:'Blocky 3D letter N monogram with a yellow lightning bolt in the middle, on black.'}
   ]
 });
+carouselPosts.projects.push({
+  title:'Tiger Slap', description:'Band logo, applied to stage banners and merch.',
+  image:'assets/projects/banda-t/capa.webp', fullImage:'assets/projects/banda-t/capa.webp',
+  alt:'Tiger Slap live: the singer in a tiger-print shirt, the bassist bent over his bass and the drummer in front of the red T logo banner.',
+  background:'#2d2722', blurBackdrop:true,
+  gallery:[
+    {src:'assets/projects/banda-t/logo-laranja.webp',alt:'Tiger Slap logo: a T formed by two mirrored tiger faces, orange on black.'},
+    {src:'assets/projects/banda-t/vocalista.webp',alt:'Singer in a tiger-print shirt performing live, with the logo banner behind the drummer.'},
+    {src:'assets/projects/banda-t/bateria.webp',alt:'Drummer smiling mid-song in front of the red logo banner.'},
+    {src:'assets/projects/banda-t/logo-branco.webp',alt:'Tiger Slap logo: a T formed by two mirrored tiger faces, black on white.'}
+  ]
+});
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
-const projectOrder = ['NuhNik','Citta Della Pizzaria','RCS — Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
+const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','RCS — Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
 carouselPosts.projects.sort((a,b) => {
   const ia = projectOrder.indexOf(a.title), ib = projectOrder.indexOf(b.title);
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -121,8 +133,8 @@ carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
   .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Client feedback','@REP_GRINGA','@DJPIERREBOM'][index]}))
   .filter(post => post.quote);
 carouselPosts.feedback.push({
-  image:'assets/band-logo-feedback.webp', title:'Band logo', author:'Band logo client',
-  alt:'Orange and black circular band logo with mirrored illustrated faces and white eyes.',
+  image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Tiger Slap',
+  alt:'Tiger Slap logo: orange and black circle with mirrored tiger faces and white eyes.',
   fullArtwork:true, longQuote:true,
   quote:`We were incredibly lucky to find Pedro Lucas Silva de Araújo (Pelucio) to design our band's logo. After speaking with many different artists, he came along at exactly the right moment and helped us move forward with confidence after what had become a rather confusing search.
 
@@ -139,7 +151,8 @@ const descriptionsPt = {
   'Visual identity & packaging applications.': 'Identidade visual e aplicações em embalagens.',
   'Logo design, character illustration & T-shirt graphics.': 'Logo, ilustração de personagens e estampas de camiseta.',
   'Old-school tattoo flash illustrations.': 'Ilustrações de flash tattoo no estilo old school.',
-  'Logo lettering, monogram & illustration.': 'Logo em lettering, monograma e ilustração.'
+  'Logo lettering, monogram & illustration.': 'Logo em lettering, monograma e ilustração.',
+  'Band logo, applied to stage banners and merch.': 'Logo de banda, aplicado em banners de palco e merch.'
 };
 const describe = post => {
   const text = post.description || 'More work coming soon.';
@@ -240,6 +253,8 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     } else if (post.image) {
       if(post.lightBackground) slide.classList.add('light-project-slide');
       if(post.paperBackground) slide.classList.add('paper-project-slide');
+      // Photos: fill the frame's spare space with a blurred copy of the same photo.
+      if(post.blurBackdrop){ slide.classList.add('photo-project-slide'); slide.style.setProperty('--photo', `url("${post.image}")`); }
       if (post.background) slide.style.setProperty('--art-background', post.background);
       if (post.extendBackground) {
         slide.classList.add('extended-art-background');
