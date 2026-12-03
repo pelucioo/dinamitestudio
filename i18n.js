@@ -1,8 +1,7 @@
 // PT / EN. English is written in the HTML; Portuguese replaces it when chosen.
-// The choice is saved; first visits follow the browser language.
+// The site opens in English for everyone; Portuguese only when the visitor picks PT (the choice is saved).
 (() => {
-  const stored = localStorage.getItem('lang');
-  const lang = stored === 'pt' || stored === 'en' ? stored : (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  const lang = localStorage.getItem('lang') === 'pt' ? 'pt' : 'en';
   const pt = {
     title: 'Dinamite Studio — Portfólio do Pedro',
     description: 'Pedro, também conhecido como Pelucio. Designer e ilustrador com três anos de experiência criando logos, mascotes, identidades visuais e estampas de camiseta. Dinamite Studio.',
