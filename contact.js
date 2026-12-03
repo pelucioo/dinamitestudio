@@ -3,20 +3,21 @@
   const form = document.querySelector('#contactForm');
   const button = form.querySelector('button[type="submit"]');
   const status = document.querySelector('#form-status');
+  const sendLabel = button.textContent;
   let sending = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (sending || !form.reportValidity()) return;
     const data = new FormData(form);
     if (!['http:', 'https:'].includes(location.protocol)) {
-      status.textContent = 'Open the website through its local preview or hosting address to send a message.';
+      status.textContent = t('Open the website through its local preview or hosting address to send a message.');
       return;
     }
     data.set('_url', location.origin + location.pathname);
     for (const key of ['name', 'email', 'message']) {
       const value = String(data.get(key) || '').trim();
       if (!value) {
-        status.textContent = 'Please enter your name, email and message.';
+        status.textContent = t('Please enter your name, email and message.');
         form.elements.namedItem(key).focus();
         return;
       }
@@ -24,9 +25,9 @@
     }
     sending = true;
     button.disabled = true;
-    button.textContent = 'SENDING…';
+    button.textContent = t('sending');
     form.setAttribute('aria-busy', 'true');
-    status.textContent = 'Sending your message…';
+    status.textContent = t('Sending your message…');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
@@ -46,18 +47,18 @@
       // Do not erase edits the visitor made while the request was in progress.
       const unchanged = ['name', 'email', 'message'].every(key => form.elements.namedItem(key).value.trim() === data.get(key));
       if (unchanged) form.reset();
-      status.textContent = 'Message sent! Thank you for getting in touch.';
+      status.textContent = t('Message sent! Thank you for getting in touch.');
     } catch (error) {
       status.textContent = error.name === 'AbortError'
-        ? 'The service took too long to respond. Delivery could not be confirmed. Your message is saved here; please try again or use the email above.'
+        ? t('The service took too long to respond. Delivery could not be confirmed. Your message is saved here; please try again or use the email above.')
         : error instanceof TypeError
-          ? 'The connection could not be completed. Your message is saved here. Check your connection and try again.'
-          : `${error.message} Your message is saved here.`;
+          ? t('The connection could not be completed. Your message is saved here. Check your connection and try again.')
+          : `${error.message} ${t('Your message is saved here.')}`;
     } finally {
       clearTimeout(timeout);
       sending = false;
       button.disabled = false;
-      button.textContent = 'SEND MESSAGE';
+      button.textContent = sendLabel;
       form.removeAttribute('aria-busy');
     }
   });

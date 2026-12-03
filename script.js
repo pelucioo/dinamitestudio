@@ -74,6 +74,37 @@ carouselPosts.projects.push({
     {src:'assets/projects/rcs/flask-shirt.webp',alt:'RCS black T-shirts with a green flask mascot on a white background.'}
   ]
 });
+carouselPosts.projects.push({
+  title:'RCS — Tattoo Flash', description:'Old-school tattoo flash illustrations.',
+  image:'assets/projects/rcs-flash/capa.webp', fullImage:'assets/projects/rcs-flash/capa.webp',
+  alt:'Old-school tattoo flash on textured paper: Sueca pin-up, tongue with four aces, flaming bull skull, the RCS monogram and the Dinamite Studio logo.',
+  background:'#e2ddda', lightBackground:true, paperBackground:true,
+  gallery:[
+    {src:'assets/projects/rcs-flash/lingua.webp',alt:'Old-school tattoo of a red tongue with four aces, a ribbon banner and two flowers.'},
+    {src:'assets/projects/rcs-flash/sueca.webp',alt:'Old-school pin-up tattoo winking under a sailor hat, with the word SUECA.'},
+    {src:'assets/projects/rcs-flash/caveira.webp',alt:'Old-school tattoo of a bull skull in orange and red flames.'},
+    {src:'assets/projects/rcs-flash/monograma.webp',alt:'RCS ornamental monogram inside a double circle.'}
+  ]
+});
+carouselPosts.projects.push({
+  title:'NuhNik', description:'Logo lettering, monogram & illustration.',
+  image:'assets/projects/nuhnik/capa.webp', fullImage:'assets/projects/nuhnik/capa.webp',
+  alt:'NuhNik identity on black: spiky lettering logo, an N monogram with a lightning bolt and a fist gripping a lightning bolt, in black, white and yellow.',
+  background:'#030303',
+  gallery:[
+    // Fist, N, fist, N: black and white versions alternating like a checkerboard.
+    {src:'assets/projects/nuhnik/raio.webp',alt:'Illustrated fist gripping a long yellow and white lightning bolt, on black.'},
+    {src:'assets/projects/nuhnik/monograma-branco.webp',alt:'Blocky 3D letter N monogram with a yellow lightning bolt, on white.'},
+    {src:'assets/projects/nuhnik/raio-branco.webp',alt:'Illustrated fist gripping a long yellow lightning bolt, black version on white.'},
+    {src:'assets/projects/nuhnik/monograma.webp',alt:'Blocky 3D letter N monogram with a yellow lightning bolt in the middle, on black.'}
+  ]
+});
+// Display order: open with the strongest pieces and alternate styles (black / colour / paper).
+const projectOrder = ['NuhNik','Citta Della Pizzaria','RCS — Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
+carouselPosts.projects.sort((a,b) => {
+  const ia = projectOrder.indexOf(a.title), ib = projectOrder.indexOf(b.title);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
 // Match the first carousel's fixed canvas to the user's horizontal exports.
 carouselPosts.featured.forEach(post => {
   const name = post.image.split('/').pop().replace('.webp','');
@@ -84,9 +115,11 @@ carouselPosts.featured.forEach(post => {
 const feedbackQuotes = [
   'I am really happy with the result, I felt that the design was well executed and that you communicated quickly and clearly. Any suggestions or alterations were taken with grace, and I really liked your implementation of color coordination throughout such as the purple and green vessels being reflected in the coloration of the eyes as well.\n\nI appreciate the work and am thankful for your help in making this project come to life!',
   'I’m the one who should thank you, my king, the artwork turned out really great. Honestly, from the heart, we’ll definitely call you again to create more pieces like this.',
-  'I’m the one who should thank you, my king, the artwork turned out really great. Honestly, from the heart, we’ll definitely call you again to create more pieces like this.'
+  '' // DJ Pierre: add the real testimonial here to show this slide again.
 ];
-carouselPosts.feedback = carouselPosts.feedback.slice(0,3).map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Client feedback','@REP_GRINGA','@DJPIERREBOM'][index]}));
+carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
+  .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Client feedback','@REP_GRINGA','@DJPIERREBOM'][index]}))
+  .filter(post => post.quote);
 carouselPosts.feedback.push({
   image:'assets/band-logo-feedback.webp', title:'Band logo', author:'Band logo client',
   alt:'Orange and black circular band logo with mirrored illustrated faces and white eyes.',
@@ -99,6 +132,19 @@ Throughout every important stage of the project, Pelucio kept us updated, shared
 
 We couldn't be happier with our new logo. Thank you, Pelucio, for your outstanding work. We wholeheartedly recommend you to anyone looking for a talented, reliable, and passionate graphic artist!`
 });
+
+const descriptionsPt = {
+  'Visual identity & illustrated mascot for a pizzeria.': 'Identidade visual e mascote ilustrado para uma pizzaria.',
+  'Mascot illustration, lettering & T-shirt graphics.': 'Ilustração de mascote, lettering e estampas de camiseta.',
+  'Visual identity & packaging applications.': 'Identidade visual e aplicações em embalagens.',
+  'Logo design, character illustration & T-shirt graphics.': 'Logo, ilustração de personagens e estampas de camiseta.',
+  'Old-school tattoo flash illustrations.': 'Ilustrações de flash tattoo no estilo old school.',
+  'Logo lettering, monogram & illustration.': 'Logo em lettering, monograma e ilustração.'
+};
+const describe = post => {
+  const text = post.description || 'More work coming soon.';
+  return siteLang === 'pt' ? (descriptionsPt[text] || (post.description ? text : 'Mais trabalhos em breve.')) : text;
+};
 
 // Two identical runs create a seamless marquee, including after a viewport resize.
 document.querySelectorAll('.ticker').forEach(ticker => {
@@ -115,8 +161,9 @@ const viewer = document.createElement('dialog');
 viewer.className = 'art-viewer';
 viewer.setAttribute('aria-label', 'Artwork preview');
 const closeViewer = document.createElement('button');
-closeViewer.type = 'button'; closeViewer.className = 'viewer-close'; closeViewer.textContent = 'Close ×';
+closeViewer.type = 'button'; closeViewer.className = 'viewer-close'; closeViewer.textContent = t('close');
 const viewerImage = document.createElement('img');
+viewerImage.alt = '';
 viewer.append(closeViewer, viewerImage); document.body.append(viewer);
 let viewerTrigger = null;
 const openArtwork = (image, title, trigger) => {
@@ -134,7 +181,7 @@ viewer.addEventListener('close', () => {
 });
 const artworkButton = (image, title) => {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'artwork-open';
-  button.setAttribute('aria-label', `Enlarge artwork: ${title}`); button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-label', t('enlarge', {title})); button.setAttribute('aria-haspopup', 'dialog');
   const img = document.createElement('img');
   const variants = portfolioImageSources[image.src];
   if(variants?.length){
@@ -158,7 +205,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     slide.className = 'carousel-slide';
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
-    slide.setAttribute('aria-label', `${index + 1} of ${posts.length}: ${post.title}`);
+    slide.setAttribute('aria-label', t('of', {n:index + 1, total:posts.length, title:post.title}));
     if (post.video) {
       slide.classList.add('project-video-slide');
       const video=document.createElement('video');
@@ -186,12 +233,13 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const art = artworkButton({src:post.image, alt:post.alt}, post.title);
       art.classList.add('feedback-art');
       const copy = document.createElement('div'); copy.className = 'feedback-copy';
-      if(post.longQuote) { copy.tabIndex=0; copy.setAttribute('role','region'); copy.setAttribute('aria-label','Full client testimonial'); }
+      if(post.longQuote) { copy.tabIndex=0; copy.setAttribute('role','region'); copy.setAttribute('aria-label',t('fullTestimonial')); }
       const quote = document.createElement('blockquote'); quote.textContent = post.quote;
       const author = document.createElement('p'); author.className = 'feedback-author'; author.textContent = post.author;
       copy.append(quote,author); slide.append(art,copy);
     } else if (post.image) {
       if(post.lightBackground) slide.classList.add('light-project-slide');
+      if(post.paperBackground) slide.classList.add('paper-project-slide');
       if (post.background) slide.style.setProperty('--art-background', post.background);
       if (post.extendBackground) {
         slide.classList.add('extended-art-background');
@@ -208,7 +256,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const copy = document.createElement('div'); copy.className = 'slide-copy';
       const title = document.createElement('h3'); title.textContent = post.title;
       const description = document.createElement(post.quote ? 'blockquote' : 'p');
-      description.textContent = post.quote || 'Content coming soon';
+      description.textContent = post.quote || t('comingSoon');
       if (post.quote) { copy.classList.add('testimonial'); copy.append(description); }
       else copy.append(title, description);
       if (post.author) {
@@ -225,10 +273,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     button.className = className; button.setAttribute('aria-label', label);
     button.textContent = text; return button;
   };
-  const prev = createButton('Previous post', 'carousel-arrow previous', '‹');
-  const next = createButton('Next post', 'carousel-arrow next', '›');
+  const prev = createButton(t('previous'), 'carousel-arrow previous', '‹');
+  const next = createButton(t('next'), 'carousel-arrow next', '›');
   const dots = document.createElement('div'); dots.className = 'carousel-dots';
-  dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Choose a post');
+  dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', t('choose'));
   const status = document.createElement('p'); status.className = 'sr-only';
   status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true');
   let current = 0;
@@ -240,8 +288,18 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     carousel.dataset.index = String(current);
     const caption = document.querySelector(`[data-caption="${carousel.dataset.carousel}"]`);
     if (caption) {
-      caption.querySelector('span').textContent = posts[current].title;
-      caption.querySelector('p').textContent = posts[current].description || 'More work coming soon.';
+      const titleEl = caption.querySelector('.project-title') || caption.querySelector('span');
+      titleEl.textContent = posts[current].title;
+      caption.querySelector('p').textContent = describe(posts[current]);
+      // Counter and "next project" button make the other projects visible without guessing at the arrows.
+      const count = caption.querySelector('.project-count');
+      if (count) count.textContent = `${String(current + 1).padStart(2,'0')} / ${String(posts.length).padStart(2,'0')}`;
+      const nextProject = caption.querySelector('.next-project');
+      if (nextProject && posts.length > 1) {
+        nextProject.hidden = false;
+        nextProject.textContent = `${t('nextProject', {title:posts[(current + 1) % posts.length].title})} ›`;
+        nextProject.onclick = () => show(current + 1);
+      }
     }
     if (carousel.dataset.carousel === 'featured') {
       document.querySelectorAll('.featured-thumb').forEach((tile, i) => {
@@ -262,25 +320,25 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const gallery = post.gallery || [{src:post.image, fullSrc:post.fullImage, alt:post.alt}];
       document.querySelectorAll('.project-tile').forEach((tile,i) => {
         tile.removeAttribute('aria-hidden');tile.dataset.project=String(current);
-        tile.setAttribute('aria-label',`${post.title} — artwork ${i+1}`);
+        tile.setAttribute('aria-label',`${post.title} — ${t('artwork')} ${i+1}`);
         tile.replaceChildren();
         if(gallery[i]) {
-          const art=artworkButton(gallery[i],`${post.title} — artwork ${i+1}`);
+          const art=artworkButton(gallery[i],`${post.title} — ${t('artwork')} ${i+1}`);
           art.querySelector('img').sizes='(max-width: 760px) calc((100vw - 44px)/2), 25vw';
           tile.append(art);
         }
         else {
           const label=document.createElement('span');label.className='tile-pending';
           const title=document.createElement('strong');title.textContent=`Mockup ${String(i).padStart(2,'0')}`;
-          const note=document.createElement('span');note.textContent='Coming soon';
+          const note=document.createElement('span');note.textContent=t('comingSoon');
           label.append(title,note);tile.append(label);
         }
       });
     }
-    if (announce) status.textContent = `${current + 1} of ${posts.length}: ${posts[current].title}`;
+    if (announce) status.textContent = t('of', {n:current + 1, total:posts.length, title:posts[current].title});
   };
   posts.forEach((post, i) => {
-    const dot = createButton(`Go to post ${i + 1}: ${post.title}`, 'carousel-dot', '');
+    const dot = createButton(t('goTo', {n:i + 1, title:post.title}), 'carousel-dot', '');
     dot.addEventListener('click', () => show(i)); dots.append(dot);
   });
   prev.addEventListener('click', () => show(current - 1));

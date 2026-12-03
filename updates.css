@@ -1,0 +1,44 @@
+/* PT / EN toggle in the header corner */
+.header{position:relative}
+.lang-toggle{position:absolute;top:50%;right:clamp(16px,3vw,48px);transform:translateY(-50%);display:flex;align-items:center;gap:2px;font:700 12px/1 'Anonymous Pro',monospace;letter-spacing:.08em}
+.lang-toggle span{color:#999}
+.lang-toggle button{width:auto;min-width:32px;min-height:32px;padding:4px;border:0;background:none;color:#888;font:inherit;letter-spacing:inherit;cursor:pointer}
+.lang-toggle button:hover{color:#000}
+.lang-toggle button[aria-pressed="true"]{color:#000;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
+.lang-toggle button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* Room for the toggle on desktop, keeping the logo centred */
+@media(min-width:761px){.presentation .header{padding-inline:clamp(100px,9vw,150px)}}
+@media(max-width:760px){.lang-toggle{top:12px;right:10px;transform:none}}
+
+/* Project counter and "next project" link under the gallery */
+.project-caption{align-items:baseline}
+.project-caption .project-count{font-family:'Anonymous Pro',monospace;color:var(--red);margin-right:8px;letter-spacing:.06em}
+.project-caption .next-project{width:auto;flex-shrink:0;border:0;padding:4px 0;background:none;color:#000;font:700 14px 'Anonymous Pro',monospace;cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px;white-space:nowrap}
+.project-caption .next-project:hover{color:var(--red)}
+.project-caption .next-project:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.presentation:not(.mobile-flow) .project-caption p{margin-left:auto}
+@media(max-width:760px){.project-caption .next-project{display:block;margin-top:10px}}
+
+/* Section labels in Portuguese */
+html[lang="pt-BR"] .presentation .projects .section-heading::before{content:'01 / TRABALHOS SELECIONADOS'}
+html[lang="pt-BR"] .presentation .bio::before{content:'02 / O DESIGNER'}
+html[lang="pt-BR"] .presentation .feedbacks .section-heading::before{content:'03 / O QUE DIZEM OS CLIENTES'}
+html[lang="pt-BR"] .presentation .contact-form::before{content:'04 / CONTATO'}
+
+/* Old school project: the 16:9 cover is always shown whole. Whatever the frame's shape,
+   the space around it is filled with the same paper at the same scale, and the cover's
+   edges fade into that paper so no seam or flat band shows. */
+.presentation [data-carousel="projects"] .paper-project-slide{container-type:size}
+.presentation [data-carousel="projects"] .paper-project-slide .artwork-open{
+  --pw:min(100cqw,177.78cqh); --ph:min(56.25cqw,100cqh);
+  background:#e2ddda url("assets/projects/rcs-flash/papel.webp") center/min(62.5cqw,111.11cqh) auto repeat}
+.presentation [data-carousel="projects"] .paper-project-slide .artwork-open img{
+  object-fit:contain;
+  -webkit-mask-image:
+    linear-gradient(to right,transparent calc(50cqw - var(--pw)/2),#000 calc(50cqw - var(--pw)*.45),#000 calc(50cqw + var(--pw)*.45),transparent calc(50cqw + var(--pw)/2)),
+    linear-gradient(to bottom,transparent calc(50cqh - var(--ph)/2),#000 calc(50cqh - var(--ph)*.46),#000 calc(50cqh + var(--ph)*.46),transparent calc(50cqh + var(--ph)/2));
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right,transparent calc(50cqw - var(--pw)/2),#000 calc(50cqw - var(--pw)*.45),#000 calc(50cqw + var(--pw)*.45),transparent calc(50cqw + var(--pw)/2)),
+    linear-gradient(to bottom,transparent calc(50cqh - var(--ph)/2),#000 calc(50cqh - var(--ph)*.46),#000 calc(50cqh + var(--ph)*.46),transparent calc(50cqh + var(--ph)/2));
+  mask-composite:intersect}
