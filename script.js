@@ -8,10 +8,10 @@ const carouselPosts = {
     { image: 'assets/featured-v3/2.webp', title: 'Tusca 2023', description: 'Mascot illustration & T-shirt graphics.', alt: 'Yellow Tusca 2023 T-shirts featuring an illustrated boar mascot.' },
     { image: 'assets/featured-v3/mascosts.webp', title: 'Mascots', description: 'A selection of illustrated characters.', alt: 'Black-and-white character collection: woman, globe, magician, carton, television and toucan.' },
     { image: 'assets/featured-v3/5.webp', title: 'Nofronte Stage', description: 'Logo design & graphic identity.', alt: 'Purple and yellow Nofronte Stage logo variations.' },
-    { image: 'assets/featured-v3/4.webp', title: 'RCS — Ninguém tá puro', description: 'Character illustration & lettering.', alt: 'Red and white clown and balloon character illustration on a black background.' },
+    { image: 'assets/featured-v3/4.webp', title: 'RCS · Ninguém tá puro', description: 'Character illustration & lettering.', alt: 'Red and white clown and balloon character illustration on a black background.' },
     { image: 'assets/featured-v3/3.webp', title: 'Matadouro', description: 'Mascot illustration & T-shirt graphics.', alt: 'Black Matadouro T-shirts and a cartoon television mascot on a red background.' },
     { image: 'assets/featured-v3/6.webp', title: 'Resenha é Coisa Séria', description: 'Mascot illustration & T-shirt graphics.', alt: 'Black RCS T-shirts featuring a green cartoon flask mascot.' },
-    { image: 'assets/featured-v3/camel.webp', title: 'Camel Club — Dunas Bar', description: 'Visual identity & packaging applications.', alt: 'Red and white Camel Club branding with camel logo, drink cup and food packaging.' }
+    { image: 'assets/featured-v3/camel.webp', title: 'Camel Club · Dunas Bar', description: 'Visual identity & packaging applications.', alt: 'Red and white Camel Club branding with camel logo, drink cup and food packaging.' }
   ],
   feedback: [
     { image: 'assets/feedback/liver.webp', title: 'Feedback 01', fullArtwork:true, alt: 'Red cartoon liver mascot raising a beer mug on black.' },
@@ -33,6 +33,7 @@ carouselPosts.featured.forEach((post, index) => {
 
 // Present the supplied projects instead of empty portfolio slots.
 carouselPosts.projects = [0,2,4,6,7,8].map(index => ({...carouselPosts.featured[index]}));
+carouselPosts.projects[0].page = 'citta-della.html';
 carouselPosts.projects[0].gallery = [
   {src:'assets/projects/cittadella/tv-pizza.webp', alt:'Citta Della identity on a vintage television with pizza and blue checkered paper.'},
   {src:'assets/projects/cittadella/peca-1.webp', alt:'Citta Della campaign: friends sharing pizza with branded placemats and packaging.'},
@@ -41,6 +42,7 @@ carouselPosts.projects[0].gallery = [
 ];
 carouselPosts.projects.splice(1,0,{
   title:'DJ Pierre', description:'Mascot illustration, lettering & T-shirt graphics.',
+  page:'dj-pierre.html', // the main frame opens the full project in a new tab
   video:'assets/projects/dj-pierre/pierre.mp4', poster:'assets/projects/dj-pierre/identity.webp',
   gallery:[
     {src:'assets/projects/dj-pierre/identity.webp',alt:'Pierre O Bom lettering and illustrated magician mascot.'},
@@ -49,10 +51,11 @@ carouselPosts.projects.splice(1,0,{
     {src:'assets/projects/dj-pierre/lettering.webp',alt:'Pierre O Bom iridescent lettering on black.'}
   ]
 });
-Object.assign(carouselPosts.projects.find(post=>post.title==='Camel Club — Dunas Bar'),{
+Object.assign(carouselPosts.projects.find(post=>post.title==='Camel Club · Dunas Bar'),{
   image:'assets/projects/camel-club/logo.webp', fullImage:'assets/projects/camel-club/logo.webp',
   alt:'Camel Club Dunas Bar circular camel logo in red and white.',
   background:'#e30613', extendBackground:false, squareLogo:true,
+  page:'camel-club.html',
   gallery:[
     {src:'assets/projects/camel-club/comida.webp',alt:'Camel Club food, branded cup and napkin mockup.'},
     {src:'assets/projects/camel-club/papel.webp',alt:'Camel Club patterned wrapping paper mockup.'},
@@ -64,7 +67,7 @@ const camelProjectIndex=carouselPosts.projects.findIndex(post=>post.squareLogo);
 carouselPosts.projects.splice(2,0,...carouselPosts.projects.splice(camelProjectIndex,1));
 carouselPosts.projects = carouselPosts.projects.filter(post => post.gallery?.length === 4);
 carouselPosts.projects.push({
-  title:'RCS — Resenha é Coisa Séria', description:'Logo design, character illustration & T-shirt graphics.',
+  page:'rcs.html', title:'RCS · Resenha é Coisa Séria', description:'Logo design, character illustration & T-shirt graphics.',
   image:'assets/projects/rcs/logo.webp', fullImage:'assets/projects/rcs/logo.webp',
   alt:'Black RCS monogram inside a circular frame on white.', background:'#fff', lightBackground:true,
   gallery:[
@@ -75,7 +78,7 @@ carouselPosts.projects.push({
   ]
 });
 carouselPosts.projects.push({
-  title:'Tattoo Flash', description:'Old-school tattoo flash illustrations.',
+  page:'tattoo-flash.html', title:'Tattoo Flash', description:'Old-school style study, drawn freehand on digital.',
   image:'assets/projects/rcs-flash/capa.webp', fullImage:'assets/projects/rcs-flash/capa.webp',
   alt:'Old-school tattoo flash on textured paper: Sueca pin-up, tongue with four aces, flaming bull skull, the RCS monogram and the Dinamite Studio logo.',
   background:'#e2ddda', lightBackground:true, paperBackground:true,
@@ -87,7 +90,7 @@ carouselPosts.projects.push({
   ]
 });
 carouselPosts.projects.push({
-  title:'NuhNik', description:'Logo lettering, monogram & illustration.',
+  page:'nuhnik.html', title:'NuhNik', description:'Logo lettering, monogram & illustration.',
   image:'assets/projects/nuhnik/capa.webp', fullImage:'assets/projects/nuhnik/capa.webp',
   alt:'NuhNik identity on black: spiky lettering logo, an N monogram with a lightning bolt and a fist gripping a lightning bolt, in black, white and yellow.',
   background:'#030303',
@@ -100,7 +103,7 @@ carouselPosts.projects.push({
   ]
 });
 carouselPosts.projects.push({
-  title:'Tiger Slap', description:'Band logo, applied to stage banners and merch.',
+  page:'tiger-slap.html', title:'Tiger Slap', description:'Band logo, applied to stage banners and merch.',
   image:'assets/projects/banda-t/capa.webp', fullImage:'assets/projects/banda-t/capa.webp',
   alt:'Tiger Slap live: the singer in a tiger-print shirt, the bassist bent over his bass and the drummer in front of the red T logo banner.',
   background:'#2d2722', blurBackdrop:true,
@@ -112,7 +115,18 @@ carouselPosts.projects.push({
   ]
 });
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
-const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Tattoo Flash','DJ Pierre','Camel Club — Dunas Bar','RCS — Resenha é Coisa Séria'];
+const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Tattoo Flash','DJ Pierre','Camel Club · Dunas Bar','RCS · Resenha é Coisa Séria'];
+// Caption under the main carousel, in plain words (Portuguese in descriptionsPt).
+const projectCopy = {
+  'NuhNik':'Three logos for one name: lettering, monogram and symbol.',
+  'Citta Della Pizzaria':'A retro rebranding study for a pizzeria, with a chef mascot.',
+  'Tiger Slap':'A band logo that ended up on the stage banner.',
+  'Tattoo Flash':'An old-school flash study, drawn freehand on digital.',
+  'DJ Pierre':'A magician mascot, chrome lettering and a shirt for a DJ.',
+  'Camel Club · Dunas Bar':'A concept identity for a Middle Eastern restaurant.',
+  'RCS · Resenha é Coisa Séria':'My own experiment: a monogram and a T-shirt collection.'
+};
+carouselPosts.projects.forEach(post => { if (projectCopy[post.title]) post.description = projectCopy[post.title]; });
 carouselPosts.projects.sort((a,b) => {
   const ia = projectOrder.indexOf(a.title), ib = projectOrder.indexOf(b.title);
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -146,13 +160,13 @@ We couldn't be happier with our new logo. Thank you, Pelucio, for your outstandi
 });
 
 const descriptionsPt = {
-  'Visual identity & illustrated mascot for a pizzeria.': 'Identidade visual e mascote ilustrado para uma pizzaria.',
-  'Mascot illustration, lettering & T-shirt graphics.': 'Ilustração de mascote, lettering e estampas de camiseta.',
-  'Visual identity & packaging applications.': 'Identidade visual e aplicações em embalagens.',
-  'Logo design, character illustration & T-shirt graphics.': 'Logo, ilustração de personagens e estampas de camiseta.',
-  'Old-school tattoo flash illustrations.': 'Ilustrações de flash tattoo no estilo old school.',
-  'Logo lettering, monogram & illustration.': 'Logo em lettering, monograma e ilustração.',
-  'Band logo, applied to stage banners and merch.': 'Logo de banda, aplicado em banners de palco e merch.'
+  'Three logos for one name: lettering, monogram and symbol.': 'Três logos para um nome: lettering, monograma e símbolo.',
+  'A retro rebranding study for a pizzeria, with a chef mascot.': 'Estudo de rebranding retrô para uma pizzaria, com um pizzaiolo de mascote.',
+  'A band logo that ended up on the stage banner.': 'Logo de banda que foi parar no banner do palco.',
+  'An old-school flash study, drawn freehand on digital.': 'Estudo de flash old school, desenhado à mão livre no digital.',
+  'A magician mascot, chrome lettering and a shirt for a DJ.': 'Um mago de mascote, lettering cromado e camiseta para um DJ.',
+  'A concept identity for a Middle Eastern restaurant.': 'Identidade conceitual para um restaurante árabe.',
+  'My own experiment: a monogram and a T-shirt collection.': 'Um experimento meu: monograma e coleção de camisetas.'
 };
 const describe = post => {
   const text = post.description || 'More work coming soon.';
@@ -208,6 +222,17 @@ const artworkButton = (image, title) => {
   return button;
 };
 
+// Projects with their own page: the whole main frame links to it, with a visible label.
+const projectPageLink = post => {
+  const link = document.createElement('a');
+  link.className = 'project-page-link'; link.href = post.page; // same tab: the project page keeps the site menu
+  link.setAttribute('aria-label', `${t('viewProject')}: ${post.title}`);
+  const label = document.createElement('span'); label.className = 'project-page-label';
+  label.textContent = `${t('viewProject')} ↗`;
+  link.append(label);
+  return link;
+};
+
 document.querySelectorAll('[data-carousel]').forEach(carousel => {
   const posts = carouselPosts[carousel.dataset.carousel];
   carousel.replaceChildren();
@@ -222,10 +247,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     if (post.video) {
       slide.classList.add('project-video-slide');
       const video=document.createElement('video');
-      video.poster=portfolioImageSources[post.poster]?.find(v=>v.width===960)?.src || post.poster; video.controls=true;
+      video.poster=portfolioImageSources[post.poster]?.find(v=>v.width===960)?.src || post.poster; video.controls=!post.page;
       video.playsInline=true; video.preload='none';
       video.muted=true; video.defaultMuted=true; video.loop=true; video.autoplay=true;
-      video.setAttribute('aria-label',`${post.title} — project video`);
+      video.setAttribute('aria-label',`${post.title}: project video`);
       slide.append(video);
       // Play only while this project and its section are visible.
       let inView=false;
@@ -280,6 +305,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       }
       slide.append(copy);
     }
+    if (post.page) slide.append(projectPageLink(post));
     track.append(slide);
     return slide;
   });
@@ -316,6 +342,12 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         nextProject.onclick = () => show(current + 1);
       }
     }
+    // The big heading over the main carousel names the work on show instead of a generic "Projects".
+    if (carousel.dataset.carousel === 'projects') {
+      const heading = document.getElementById('projects-heading');
+      // The display font has no accented capitals, so the heading drops the accents (the caption keeps them).
+      if (heading) heading.textContent = posts[current].title.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    }
     if (carousel.dataset.carousel === 'featured') {
       document.querySelectorAll('.featured-thumb').forEach((tile, i) => {
         const index = (current + i) % posts.length;
@@ -335,10 +367,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const gallery = post.gallery || [{src:post.image, fullSrc:post.fullImage, alt:post.alt}];
       document.querySelectorAll('.project-tile').forEach((tile,i) => {
         tile.removeAttribute('aria-hidden');tile.dataset.project=String(current);
-        tile.setAttribute('aria-label',`${post.title} — ${t('artwork')} ${i+1}`);
+        tile.setAttribute('aria-label',`${post.title}: ${t('artwork')} ${i+1}`);
         tile.replaceChildren();
         if(gallery[i]) {
-          const art=artworkButton(gallery[i],`${post.title} — ${t('artwork')} ${i+1}`);
+          const art=artworkButton(gallery[i],`${post.title}: ${t('artwork')} ${i+1}`);
           art.querySelector('img').sizes='(max-width: 760px) calc((100vw - 44px)/2), 25vw';
           tile.append(art);
         }
@@ -375,5 +407,9 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
   }, {passive:true});
   carousel.addEventListener('touchcancel', () => { touchStart = null; });
   carousel.append(track, prev, next, dots, status);
-  show(0, false);
+  // The projects page links here as ?project=<name>: open the carousel on that project.
+  const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const wanted = carousel.dataset.carousel === 'projects' ? new URLSearchParams(location.search).get('project') : null;
+  const start = wanted ? posts.findIndex(post => slug(post.title) === wanted) : -1;
+  show(start > 0 ? start : 0, false);
 });

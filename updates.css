@@ -69,3 +69,12 @@ html[lang="pt-BR"] .presentation .contact-form::before{content:'04 / CONTATO'}
 .presentation [data-carousel="projects"] .photo-project-slide::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.45)}
+
+/* Projects with their own page: the main frame opens it, with a label in the corner */
+.project-page-link{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-start;padding:clamp(14px,2vw,24px);text-decoration:none;cursor:pointer}
+.project-page-label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:9px 16px;background:var(--red,#ed202c);color:#fff;font:700 14px/1 'Anonymous Pro',monospace;letter-spacing:.04em;box-shadow:0 2px 0 #000;transition:background .18s,transform .18s}
+.project-page-link:hover .project-page-label{background:#111;transform:translateY(-2px)}
+.project-page-link:focus-visible{outline:3px solid var(--red,#ed202c);outline-offset:-6px}
+.project-video-slide .project-page-link{bottom:36px}
+@media(prefers-reduced-motion:reduce){.project-page-label{transition:none}}
+
