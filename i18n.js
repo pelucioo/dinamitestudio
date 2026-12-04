@@ -30,6 +30,7 @@
     tools: 'Ferramentas de design',
     socials: 'Redes sociais',
     viewProject: 'Ver projeto completo',
+    pierreCoverMeta: 'DJ Pierre · Ao vivo', pierreCoverTitle: 'A identidade, ao vivo no palco.',
     // DJ Pierre project page (text from the original presentation)
     pierreTitle: 'DJ Pierre · Identidade visual · Dinamite Studio',
     pierreDescription: 'Identidade visual do DJ Pierre pelo Dinamite Studio: lettering cromado, mascote mágico e a arte da camiseta, do primeiro esboço ao palco.',
@@ -188,7 +189,8 @@
     goTo: 'Go to {n}: {title}', of: '{n} of {total}: {title}',
     nextProject: 'Next: {title}', enlarge: 'Enlarge artwork: {title}', close: 'Close ×',
     artwork: 'artwork', comingSoon: 'Coming soon', sending: 'SENDING…',
-    fullTestimonial: 'Full client testimonial', viewProject: 'See the full project'
+    fullTestimonial: 'Full client testimonial', viewProject: 'See the full project',
+    pierreCoverMeta: 'DJ Pierre · Live', pierreCoverTitle: 'The identity, live on stage.'
   };
   // t('key', {vars}) returns the text in the current language; unknown keys return the key itself.
   window.t = (key, vars = {}) => {

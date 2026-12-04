@@ -42,7 +42,8 @@ carouselPosts.projects[0].gallery = [
 ];
 carouselPosts.projects.splice(1,0,{
   title:'DJ Pierre', description:'Mascot illustration, lettering & T-shirt graphics.',
-  page:'dj-pierre.html', // the main frame opens the full project in a new tab
+  page:'dj-pierre.html',
+  cover:{lettering:'assets/projects/dj-pierre/case/lettering-cromado.webp', meta:'pierreCoverMeta', title:'pierreCoverTitle'}, // black slide around the vertical video
   video:'assets/projects/dj-pierre/pierre.mp4', poster:'assets/projects/dj-pierre/identity.webp',
   gallery:[
     {src:'assets/projects/dj-pierre/identity.webp',alt:'Pierre O Bom lettering and illustrated magician mascot.'},
@@ -251,7 +252,17 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       video.playsInline=true; video.preload='none';
       video.muted=true; video.defaultMuted=true; video.loop=true; video.autoplay=true;
       video.setAttribute('aria-label',`${post.title}: project video`);
-      slide.append(video);
+      if (post.cover) {
+        // A designed cover (like the stage slide of the project page) instead of the video floating on white.
+        slide.classList.add('video-cover');
+        const copy=document.createElement('div'); copy.className='video-cover-copy';
+        const meta=document.createElement('p'); meta.className='video-cover-meta'; meta.textContent=t(post.cover.meta);
+        const title=document.createElement('p'); title.className='video-cover-title'; title.textContent=t(post.cover.title);
+        const lettering=document.createElement('img'); lettering.className='video-cover-lettering'; lettering.src=post.cover.lettering; lettering.alt=''; lettering.loading='lazy'; lettering.decoding='async';
+        copy.append(meta,title,lettering);
+        const frame=document.createElement('div'); frame.className='video-cover-frame'; frame.append(video);
+        slide.append(copy,frame);
+      } else slide.append(video);
       // Play only while this project and its section are visible.
       let inView=false;
       const syncPlayback=()=>{
