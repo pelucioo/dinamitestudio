@@ -280,7 +280,7 @@ body.case.theme-index{background:#f9f8f4;color:#111}
 .cs-pair-photos{margin-top:clamp(16px,2.5vw,32px)}
 .cs-pair-photos figcaption{margin-top:10px}
 /* Split rows: text sits next to the heading, not floating far to the right */
-.cs-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:761px){.cs-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){
   .cs-hero-art{max-height:none;width:100%!important}
   .cs-big,.cs-two>img{max-height:none;width:100%}
@@ -315,3 +315,21 @@ body.case.theme-index{background:#f9f8f4;color:#111}
 }
 /* Pairs and grids use the full column, so their edges line up with the headings and text above */
 .cs-pair,.cs-grid4{max-width:none;margin-inline:0}
+/* Before / after: both captions on one line, each centred under its logo */
+.cs-evo{align-items:end}
+.cs-evo figure{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cs-evo figure img{max-height:340px;width:auto;max-width:100%}
+/* Wide photos line up with the text column (the storefront is 1240px, so no visible upscaling) */
+.cs-wide-photo{width:100%;max-width:100%}
+/* Projects index: 7 projects + the contact card = full rows (4+4 on desktop, 2x4 on tablet) */
+.project-index{grid-template-columns:1fr}
+@media(min-width:640px){.project-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.project-index{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pi-cta a{height:100%;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(20px,2vw,28px);background:var(--red);color:#fff}
+.pi-cta-text{font-size:clamp(19px,1.5vw,23px);line-height:1.35}
+.pi-cta-go{align-self:flex-start;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.pi-cta a:hover{background:#111}
+.pi-cta a:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+@media(max-width:760px){.cs-grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+/* Tablets: keep the menu clear of the PT / EN switch (same padding both sides, so the logo stays centred) */
+@media(min-width:761px) and (max-width:1100px){.case-header{padding-inline:100px}.case-header nav{gap:14px}}

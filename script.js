@@ -46,7 +46,7 @@ carouselPosts.projects.splice(1,0,{
   cover:{lettering:'assets/projects/dj-pierre/case/lettering-cromado.webp', meta:'pierreCoverMeta', title:'pierreCoverTitle'}, // black slide around the vertical video
   video:'assets/projects/dj-pierre/pierre.mp4', poster:'assets/projects/dj-pierre/identity.webp',
   gallery:[
-    {src:'assets/projects/dj-pierre/identity.webp',alt:'Pierre O Bom lettering and illustrated magician mascot.'},
+    {src:'assets/projects/dj-pierre/poster-quadrado.webp',fullSrc:'assets/projects/dj-pierre/poster.webp',alt:'Pierre O Bom poster: pink gothic lettering over the grinning magician with the DJ Pierre crystal ball, on black.'},
     {src:'assets/projects/dj-pierre/shirt.webp',alt:'DJ Pierre black T-shirts with lettering and magician mascot.'},
     {src:'assets/projects/dj-pierre/illustration.webp',alt:'DJ Pierre magician illustration with glowing pink lettering.'},
     {src:'assets/projects/dj-pierre/lettering.webp',alt:'Pierre O Bom iridescent lettering on black.'}
@@ -66,7 +66,7 @@ Object.assign(carouselPosts.projects.find(post=>post.title==='Camel Club · Duna
 });
 const camelProjectIndex=carouselPosts.projects.findIndex(post=>post.squareLogo);
 carouselPosts.projects.splice(2,0,...carouselPosts.projects.splice(camelProjectIndex,1));
-carouselPosts.projects = carouselPosts.projects.filter(post => post.gallery?.length === 4);
+carouselPosts.projects = carouselPosts.projects.filter(post => post.gallery?.length >= 3);
 carouselPosts.projects.push({
   page:'rcs.html', title:'RCS · Resenha é Coisa Séria', description:'Logo design, character illustration & T-shirt graphics.',
   image:'assets/projects/rcs/logo.webp', fullImage:'assets/projects/rcs/logo.webp',
@@ -96,11 +96,10 @@ carouselPosts.projects.push({
   alt:'NuhNik identity on black: spiky lettering logo, an N monogram with a lightning bolt and a fist gripping a lightning bolt, in black, white and yellow.',
   background:'#030303',
   gallery:[
-    // Fist, N, fist, N: black and white versions alternating like a checkerboard.
-    {src:'assets/projects/nuhnik/raio.webp',alt:'Illustrated fist gripping a long yellow and white lightning bolt, on black.'},
+    // The cover already shows all three marks on black: the tiles add the wordmark up close and the white versions.
+    {src:'assets/projects/nuhnik/escrita.webp',alt:'NuhNik spiky lettering logo inside a yellow and white burst, on black.'},
     {src:'assets/projects/nuhnik/monograma-branco.webp',alt:'Blocky 3D letter N monogram with a yellow lightning bolt, on white.'},
-    {src:'assets/projects/nuhnik/raio-branco.webp',alt:'Illustrated fist gripping a long yellow lightning bolt, black version on white.'},
-    {src:'assets/projects/nuhnik/monograma.webp',alt:'Blocky 3D letter N monogram with a yellow lightning bolt in the middle, on black.'}
+    {src:'assets/projects/nuhnik/raio-branco.webp',alt:'Illustrated fist gripping a long yellow lightning bolt, black version on white.'}
   ]
 });
 carouselPosts.projects.push({
@@ -109,10 +108,10 @@ carouselPosts.projects.push({
   alt:'Tiger Slap live: the singer in a tiger-print shirt, the bassist bent over his bass and the drummer in front of the red T logo banner.',
   background:'#2d2722', blurBackdrop:true,
   gallery:[
+    // The logo and the two stage photos (the fourth tile opens the project page).
     {src:'assets/projects/banda-t/logo-laranja.webp',alt:'Tiger Slap logo: a T formed by two mirrored tiger faces, orange on black.'},
-    {src:'assets/projects/banda-t/vocalista.webp',alt:'Singer in a tiger-print shirt performing live, with the logo banner behind the drummer.'},
-    {src:'assets/projects/banda-t/bateria.webp',alt:'Drummer smiling mid-song in front of the red logo banner.'},
-    {src:'assets/projects/banda-t/logo-branco.webp',alt:'Tiger Slap logo: a T formed by two mirrored tiger faces, black on white.'}
+    {src:'assets/projects/banda-t/capa.webp',alt:'Tiger Slap live: the singer, the bassist and the drummer in front of the red T logo banner.'},
+    {src:'assets/projects/banda-t/bateria.webp',alt:'Drummer smiling mid-song in front of the red logo banner.'}
   ]
 });
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
@@ -145,8 +144,10 @@ const feedbackQuotes = [
   '' // DJ Pierre: add the real testimonial here to show this slide again.
 ];
 carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
-  .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Client feedback','@REP_GRINGA','@DJPIERREBOM'][index]}))
-  .filter(post => post.quote);
+  // Only testimonials with both the text and the client's name are shown.
+  // Liver mascot: write the client's name in place of '' to show it again.
+  .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['','@REP_GRINGA','@DJPIERREBOM'][index]}))
+  .filter(post => post.quote && post.author);
 carouselPosts.feedback.push({
   image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Alessandro - Tiger Slap',
   alt:'Tiger Slap logo: orange and black circle with mirrored tiger faces and white eyes.',
@@ -248,7 +249,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     if (post.video) {
       slide.classList.add('project-video-slide');
       const video=document.createElement('video');
-      video.poster=portfolioImageSources[post.poster]?.find(v=>v.width===960)?.src || post.poster; video.controls=!post.page;
+      video.poster=portfolioImageSources[post.poster]?.find(v=>v.width===960)?.src || post.poster; video.controls=false;
       video.playsInline=true; video.preload='none';
       video.muted=true; video.defaultMuted=true; video.loop=true; video.autoplay=true;
       video.setAttribute('aria-label',`${post.title}: project video`);
@@ -316,7 +317,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       }
       slide.append(copy);
     }
-    if (post.page) slide.append(projectPageLink(post));
+    if (post.page && carousel.dataset.carousel !== 'projects') slide.append(projectPageLink(post));
     track.append(slide);
     return slide;
   });
@@ -380,7 +381,15 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         tile.removeAttribute('aria-hidden');tile.dataset.project=String(current);
         tile.setAttribute('aria-label',`${post.title}: ${t('artwork')} ${i+1}`);
         tile.replaceChildren();
-        if(gallery[i]) {
+        // The last tile is always the way into the project page (the big frame has no button of its own).
+        if(post.page && i===3) {
+          tile.removeAttribute('aria-label');
+          const link=document.createElement('a');link.className='tile-project-link';link.href=post.page;
+          link.setAttribute('aria-label',`${t('viewProject')}: ${post.title}`);
+          link.innerHTML='<span></span><b aria-hidden="true">↗</b>';link.firstChild.textContent=t('viewProject');
+          tile.append(link);
+        }
+        else if(gallery[i]) {
           const art=artworkButton(gallery[i],`${post.title}: ${t('artwork')} ${i+1}`);
           art.querySelector('img').sizes='(max-width: 760px) calc((100vw - 44px)/2), 25vw';
           tile.append(art);

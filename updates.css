@@ -84,7 +84,7 @@ html[lang="pt-BR"] .presentation .contact-form::before{content:'04 / CONTATO'}
 .video-cover-copy{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);min-width:0}
 .video-cover-meta{margin:0;padding-bottom:10px;border-bottom:1px solid #e0219a;font:700 12px/1.2 'Anonymous Pro',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffd6dd}
 .video-cover-title{margin:0;font:700 clamp(22px,2.6vw,38px)/1.02 Eagle,'Arial Black',sans-serif;text-transform:uppercase;color:#ffd6dd;text-wrap:balance}
-.video-cover-lettering{width:100%;max-width:360px;height:auto;margin-top:auto;margin-bottom:56px}
+.video-cover-lettering{width:100%;max-width:360px;height:auto;margin-top:auto;margin-bottom:4px}
 .video-cover-frame{position:relative;height:100%;aspect-ratio:9/16;border:1px solid #e0219a;background:#000;overflow:hidden}
 .project-video-slide.video-cover .video-cover-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .presentation [data-carousel="projects"]:has(.video-cover[aria-hidden="false"]) .carousel-arrow{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -94,3 +94,34 @@ html[lang="pt-BR"] .presentation .contact-form::before{content:'04 / CONTATO'}
   .project-video-slide.video-cover{grid-template-columns:1fr;justify-items:center;padding:14px 14px 44px}
   .video-cover-copy{display:none}
 }
+
+/* Spare gallery tile: opens the project page instead of repeating an image. */
+.tile-project-link{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;padding:clamp(12px,1.4vw,20px);background:var(--red,#e3262e);color:#fff;text-decoration:none;font:700 clamp(14px,1.5vw,22px)/1.05 Eagle,'Arial Black',sans-serif;text-transform:uppercase;transition:background .18s}
+.tile-project-link b{align-self:flex-end;font-size:1.6em;line-height:1;transition:transform .18s}
+.tile-project-link:hover{background:#111}.tile-project-link:hover b{transform:translate(3px,-3px)}
+.tile-project-link:focus-visible{outline:3px solid #ffb800;outline-offset:-3px}
+
+/* About link: the text lines up with the paragraph above (only the arrow gets the gap) */
+.text-link>span:first-child{margin-left:0}
+.text-link{text-decoration-color:var(--red);text-decoration-thickness:2px}
+/* Send button: readable label */
+.presentation .contact-form button[type=submit]{width:auto;min-width:200px;padding:0 24px;min-height:48px;font-size:14px;letter-spacing:.03em}
+/* Phones: feedback arrows sit on the dots row instead of over the first line of the quote */
+@media(max-width:760px){
+  .mobile-flow [data-carousel=feedback] .carousel-arrow{top:auto;bottom:4px;transform:none}
+}
+@media(max-width:760px){.mobile-flow [data-carousel=feedback] .carousel-slide{padding-inline:0}}
+/* Phones: contact block on the same 16px edge as every other section */
+@media(max-width:760px){.site.presentation.mobile-flow .contact-form,.site.presentation.mobile-flow .lets-talk{padding-left:16px;padding-right:16px}}
+/* Tall screens (tablets upright): big carousel on top, the four tiles in one row underneath, no gaps between them */
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  .presentation:not(.mobile-flow) .project-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}
+  .presentation:not(.mobile-flow) .project-feature{grid-column:1 / -1;grid-row:1}
+  .presentation:not(.mobile-flow) .project-tile{grid-row:2;width:100%;aspect-ratio:1;height:auto}
+}
+/* Contact: the form starts at the top, level with "Let's talk?" */
+@media(min-width:761px){
+  .presentation:not(.mobile-flow) .contact-form{align-self:start}
+}
+/* Tablets: menu clear of the PT / EN switch */
+@media(min-width:761px) and (max-width:1100px){.presentation .header{padding-inline:120px}.presentation .header nav{column-gap:18px}}
