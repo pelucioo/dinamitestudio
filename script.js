@@ -109,7 +109,7 @@ carouselPosts.projects.push({
   background:'#2d2722', blurBackdrop:true,
   gallery:[
     // The logo and the two stage photos (the fourth tile opens the project page).
-    {src:'assets/projects/banda-t/logo-laranja.webp',alt:'Tiger Slap logo: a T formed by two mirrored tiger faces, orange on black.'},
+    {src:'assets/projects/banda-t/logo-laranja.webp',alt:'Tiger Slap logo: the face of a tiger in a circle, with the stripe down its forehead and nose forming a T, orange on black.'},
     {src:'assets/projects/banda-t/capa.webp',alt:'Tiger Slap live: the singer, the bassist and the drummer in front of the red T logo banner.'},
     {src:'assets/projects/banda-t/bateria.webp',alt:'Drummer smiling mid-song in front of the red logo banner.'}
   ]
@@ -150,7 +150,7 @@ carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
   .filter(post => post.quote && post.author);
 carouselPosts.feedback.push({
   image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Alessandro - Tiger Slap',
-  alt:'Tiger Slap logo: orange and black circle with mirrored tiger faces and white eyes.',
+  alt:'Tiger Slap logo: an orange and black tiger face in a circle, with white eyes and a T down the middle.',
   fullArtwork:true, longQuote:true,
   quote:`We were incredibly lucky to find Pedro Lucas Silva de Araújo (Pelucio) to design our band's logo. After speaking with many different artists, he came along at exactly the right moment and helped us move forward with confidence after what had become a rather confusing search.
 
