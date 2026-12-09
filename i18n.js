@@ -136,6 +136,8 @@
     nnMonoLabel: 'Monograma', nnMonoTitle: 'Dois Ns, um raio.', nnMonoText: 'A versão compacta. Dois Ns empilhados em 3D, com um raio no meio. Cabe numa foto de perfil.',
     nnOnLight: 'Sobre claro', nnOnDark: 'Sobre escuro',
     nnSymbolLabel: 'Símbolo', nnSymbolTitle: 'Segure o raio.', nnSymbolText: 'A terceira. Um punho segurando o raio, feito para viver sozinho num adesivo, patch ou estampa.',
+    nnMockLabel: 'Mockups', nnMockTitle: 'Na rua.', nnMockText: 'Os três logos aplicados num moletom, dois bonés e uma camiseta. Esses mockups foram feitos com IA para mostrar a identidade em uso.',
+    nnMockHoodie: 'Moletom: lettering', nnMockCap: 'Boné: monograma', nnMockCord: 'Boné de veludo: símbolo', nnMockTee: 'Camiseta: lettering', nnMockAi: 'Mockups gerados com IA',
     nnEndKicker: 'Lettering, monograma e símbolo', nnCredit: 'Design por Pedro Lucas / Pelucio', nnFooter: 'Logo e lettering / NuhNik',
     tigerTitle: 'Tiger Slap · Logo de banda · Dinamite Studio',
     tigerDescription: 'Logo da banda Tiger Slap pelo Dinamite Studio: um T desenhado na cara de um tigre, aplicado em banners de palco e merch.',
