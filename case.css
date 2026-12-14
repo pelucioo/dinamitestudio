@@ -337,3 +337,11 @@ body.case.theme-index{background:#f9f8f4;color:#111}
 /* NuhNik mockups: four 4:5 photos, plus the AI label */
 .nn-mockups img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#111}
 .nn-ai-note{display:inline-block;margin-top:clamp(18px,2.5vw,28px)!important;padding:6px 12px;background:var(--nn-yellow);color:#111!important;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* Design review (Dec 2026): no text under 12px, 44px tap areas, same button height everywhere. */
+.lang-toggle{font-size:14px}.lang-toggle button{min-width:44px;min-height:44px}
+.case-header .nav-link{font-size:14px;min-height:44px}
+.cs-meta,.case-footer,.theme-index .cs-kicker,.nn-ai-note{font-size:14px}
+.has-page .pi-go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;font-size:15px}
+.cs-more{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.case-header .nav-link{font-size:12px;min-height:44px}.cs-meta{font-size:13px}}
+.cs-kicker{opacity:1}.theme-index .cs-kicker{color:#c4101b}

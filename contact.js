@@ -17,7 +17,7 @@
     for (const key of ['name', 'email', 'message']) {
       const value = String(data.get(key) || '').trim();
       if (!value) {
-        status.textContent = t('Please enter your name, email and message.');
+        status.textContent = t({name:'Write your name so I know who is writing.',email:'Write your email so I can reply.',message:'Tell me a bit about your project in the message.'}[key]);
         form.elements.namedItem(key).focus();
         return;
       }

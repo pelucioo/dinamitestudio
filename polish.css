@@ -1,0 +1,53 @@
+/* polish.css: design review fixes (Dec 2026). Loaded last on the homepage.
+   1) no text under 12px and bigger tap areas, 2) a clear intro line at the top,
+   3) one shape for every action button, 4) fuller About / Feedbacks / Contact on desktop. */
+
+/* ---------- 1. legibility and tap areas ---------- */
+.site.presentation .nav-link{font-size:14px;min-height:44px}
+.site.presentation .section-heading::before,.site.presentation .bio::before,.site.presentation .contact-form::before{font-size:13px}
+.lang-toggle{font-size:14px}
+.lang-toggle button{min-width:44px;min-height:44px}
+.services li{font-size:14px;padding:8px 12px}
+.site.presentation .form-note{font-size:14px}
+.site.presentation .email-link{display:inline-flex;align-items:center;min-height:44px}
+.site.presentation .project-caption,.site.presentation .project-caption p{font-size:15px}
+.site.presentation .project-caption button{min-height:44px}
+
+/* ---------- 3. one action-button shape (same as the case pages and the form) ---------- */
+.site.presentation .cta-link,.site.presentation .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
+  background:var(--red);color:#fff;text-decoration:none;font:700 15px/1.2 'Anonymous Pro',monospace;transition:background .18s}
+.site.presentation .cta-link:hover,.site.presentation .text-link:hover{background:#111;color:#fff}
+
+/* ---------- 2. intro line: say what Pedro does before the project name ---------- */
+.site.presentation .projects .section-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:8px;align-items:end}
+.site.presentation .projects .section-heading::before{grid-column:1;grid-row:1}
+.site.presentation .projects .projects-intro{display:contents}
+.site.presentation .projects .projects-intro p{grid-column:1;grid-row:2;max-width:27em;margin:0;
+  font:700 clamp(24px,2.5vw,40px)/1.08 Eagle,'Arial Black',sans-serif;color:var(--ink,#000);text-align:left}
+.site.presentation .projects .cta-link{grid-column:2;grid-row:2;align-self:end;justify-self:end}
+.site.presentation .projects .section-heading h2{grid-column:1 / -1;grid-row:3;margin-top:4px;font-size:clamp(16px,1.3vw,20px);color:var(--red)}
+
+/* ---------- 4. fuller sections on desktop ---------- */
+@media (min-width:1024px) and (min-height:700px){
+  .site.presentation .portrait{width:clamp(200px,19vw,290px);height:auto;aspect-ratio:267/369}
+  .site.presentation .tools img{width:52px;height:52px}
+  .site.presentation .bio p{font-size:18px;line-height:1.6}
+  .site.presentation .bio h1{font-size:clamp(44px,4.4vw,72px)}
+  .site.presentation .feedback-copy blockquote{font-size:clamp(19px,1.5vw,24px);line-height:1.55}
+  .site.presentation .feedback-author{font-size:16px}
+  .site.presentation .talk-copy h2{font-size:clamp(48px,5.4vw,88px)}
+  .site.presentation .talk-copy p{font-size:clamp(19px,1.6vw,24px);max-width:20em}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .site.presentation .nav-link{font-size:12px}
+  .site.presentation .projects .section-heading{grid-template-columns:1fr}
+  .site.presentation .projects .projects-intro p{font-size:26px;max-width:none}
+  .site.presentation .projects .cta-link{grid-column:1;grid-row:3;justify-self:start;margin-top:6px}
+  .site.presentation .projects .section-heading h2{grid-row:4;margin-top:14px;font-size:18px}
+  .services li{font-size:13px}
+  /* the form already says this: keep only the social line under it */
+  .site.presentation .talk-copy h2,.site.presentation .talk-copy p:first-of-type{display:none}
+}
+@media (prefers-reduced-motion:reduce){.site.presentation .cta-link,.site.presentation .text-link{transition:none}}

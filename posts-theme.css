@@ -11,7 +11,7 @@ body,.site.presentation,.slide-stage,.presentation .slide-panel{background:var(-
 .presentation .section-heading::before,.presentation .bio::before,.presentation .contact-form::before{display:block;font:700 12px/1.2 'Anonymous Pro',monospace;letter-spacing:.12em;margin-bottom:10px}
 .presentation .projects .section-heading::before{content:'01 / SELECTED WORK'}
 .presentation .bio::before{content:'02 / THE DESIGNER'}
-.presentation .feedbacks .section-heading::before{content:'03 / CLIENT FEEDBACK'}
+.presentation .feedbacks .section-heading::before{content:'03 / CLIENT REVIEWS'}
 .presentation .contact-form::before{content:'04 / CONTACT'}
 .presentation .section-heading h2,.presentation .bio h1{color:var(--ink);font-size:clamp(32px,3.5vw,56px);line-height:1.04;text-align:left}
 .presentation .project-grid{margin-top:18px;gap:16px}
