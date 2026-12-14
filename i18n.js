@@ -31,6 +31,7 @@
     socials: 'Redes sociais',
     viewProject: 'Ver projeto',
     pierreCoverMeta: 'DJ Pierre · Ao vivo', pierreCoverTitle: 'A identidade, ao vivo no palco.',
+    zeCoverMeta: 'Zé Carioca · Capa de playlist', zeCoverTitle: 'MPB. Em cor. Em traço.',
     // DJ Pierre project page (text from the original presentation)
     pierreTitle: 'DJ Pierre · Identidade visual · Dinamite Studio',
     pierreDescription: 'Identidade visual do DJ Pierre pelo Dinamite Studio: lettering cromado, mascote mágico e a arte da camiseta, do primeiro esboço ao palco.',
@@ -171,6 +172,25 @@
     rcCastText: 'Um palhaço com balão, um frasco que anda, um globo e uma criatura espacial.',
     rcClown: 'Palhaço', rcFlask: 'Frasco', rcGlobe: 'Globo', rcSpace: 'Espaço',
     rcEndKicker: 'Projeto experimental · Logo + personagens + camisetas', rcCredit: 'Projeto experimental por Pedro Lucas / Pelucio', rcFooter: 'Logo e camisetas / RCS',
+    zeTitle: 'Zé Carioca · Capa de playlist · Dinamite Studio',
+    zeDescription: 'Zé Carioca pelo Dinamite Studio: fan art do Zé Carioca no Rio de Janeiro, feita para a capa de uma playlist de MPB. Rascunho, arte-final, cor e a capa no Spotify.',
+    dZe: 'Fan art do Zé Carioca para a capa da minha playlist de MPB.',
+    zcKind: 'Capa de playlist', zcHeroTitle: 'MPB. Em cor. Em traço.',
+    zcHeroText: 'O Zé Carioca e o Rio de Janeiro numa ilustração que fiz para a capa da minha playlist de MPB. Fan art e projeto pessoal.',
+    zcSketchLabel: 'Rascunho', zcSketchTitle: 'Expressão e gesto.',
+    zcSketchText: 'A inclinação da cabeça, o sorriso e a mão com o charuto já estavam no primeiro rascunho.',
+    zcLineLabel: 'Arte-final', zcLineTitle: 'Do rascunho ao traço.',
+    zcLineText: 'O enquadramento redondo organiza a composição. A arte-final fecha os contornos do personagem.',
+    zcComp: 'Composição', zcInk: 'Arte-final',
+    zcColorLabel: 'Cor', zcColorTitle: 'Verdes, amarelos e tons quentes.',
+    zcColorText: 'A mesma paleta acompanha o personagem e a assinatura MPB.',
+    zcSign: 'Assinatura MPB', zcGreen: 'Verde', zcDeepGreen: 'Verde fechado', zcYellow: 'Amarelo', zcBeak: 'Laranja do bico', zcRed: 'Vermelho da gravata', zcCream: 'Creme do paletó',
+    zcSpotifyLabel: 'No Spotify', zcSpotifyTitle: 'Música para ouvir. Uma capa para ver.',
+    zcSpotifyText: 'A ilustração em uso como capa da minha playlist MPB (Melhor Playlist Brasileira). Dá o play.',
+    zcSpotifyFrame: 'Playlist MPB (Melhor Playlist Brasileira) no Spotify',
+    zcFormatsLabel: 'Formatos', zcFormatsTitle: 'Dois enquadramentos, um desenho.',
+    zcRound: 'Versão circular', zcScene: 'Versão com cenário',
+    zcEndKicker: 'Fan art · Projeto pessoal', zcCredit: 'Ilustração por Pedro Lucas / Pelucio', zcFooter: 'Ilustração / Zé Carioca',
     // Carousels
     previous: 'Anterior', next: 'Próximo', choose: 'Escolha um item',
     goTo: 'Ir para {n}: {title}', of: '{n} de {total}: {title}',
@@ -194,7 +214,8 @@
     nextProject: 'Next: {title}', enlarge: 'Enlarge artwork: {title}', close: 'Close ×',
     artwork: 'artwork', comingSoon: 'Coming soon', sending: 'SENDING…',
     fullTestimonial: 'Full client review', viewProject: 'See the project',
-    pierreCoverMeta: 'DJ Pierre · Live', pierreCoverTitle: 'The identity, live on stage.'
+    pierreCoverMeta: 'DJ Pierre · Live', pierreCoverTitle: 'The identity, live on stage.',
+    zeCoverMeta: 'Zé Carioca · Playlist cover', zeCoverTitle: 'MPB. In color. In line.'
   };
   // t('key', {vars}) returns the text in the current language; unknown keys return the key itself.
   window.t = (key, vars = {}) => {

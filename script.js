@@ -114,13 +114,27 @@ carouselPosts.projects.push({
     {src:'assets/projects/banda-t/bateria.webp',alt:'Drummer smiling mid-song in front of the red logo banner.'}
   ]
 });
+carouselPosts.projects.push({
+  page:'ze-carioca.html', title:'Zé Carioca', description:'Fan art for the cover of my MPB playlist.',
+  fullImage:'assets/projects/ze-carioca/poster.webp',
+  alt:'Zé Carioca, a green parrot in a straw hat and bow tie, laughing with a cigar in front of Rio de Janeiro and a yellow sun.',
+  cover:{lettering:'assets/projects/ze-carioca/mpb-lettering.webp', meta:'zeCoverMeta', title:'zeCoverTitle', theme:'ze-cover'}, // same layout as the DJ Pierre slide, with the poster in the frame
+  image:'assets/projects/ze-carioca/poster.webp',
+  gallery:[
+    // Sketch, line art, colour: the process in three tiles.
+    {src:'assets/projects/ze-carioca/rascunho-quadrado.webp',alt:'Pencil sketch of Zé Carioca in a top hat, laughing with a cigar.'},
+    {src:'assets/projects/ze-carioca/arte-final.webp',alt:'Clean black line art of Zé Carioca inside a circle.'},
+    {src:'assets/projects/ze-carioca/cor.webp',alt:'Zé Carioca in color inside a dark green circle with yellow MPB script lettering.'}
+  ]
+});
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
-const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Tattoo Flash','DJ Pierre','Camel Club · Dunas Bar','RCS · Resenha é Coisa Séria'];
+const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Zé Carioca','Tattoo Flash','DJ Pierre','Camel Club · Dunas Bar','RCS · Resenha é Coisa Séria'];
 // Caption under the main carousel, in plain words (Portuguese in descriptionsPt).
 const projectCopy = {
   'NuhNik':'Three logos for one name: lettering, monogram and symbol.',
   'Citta Della Pizzaria':'A retro rebranding study for a pizzeria, with a chef mascot.',
   'Tiger Slap':'A band logo that ended up on the stage banner.',
+  'Zé Carioca':'Fan art of Zé Carioca for the cover of my MPB playlist.',
   'Tattoo Flash':'An old-school flash study, drawn freehand on digital.',
   'DJ Pierre':'A magician mascot, chrome lettering and a shirt for a DJ.',
   'Camel Club · Dunas Bar':'A concept identity for a Middle Eastern restaurant.',
@@ -165,6 +179,7 @@ const descriptionsPt = {
   'Three logos for one name: lettering, monogram and symbol.': 'Três logos para um nome: lettering, monograma e símbolo.',
   'A retro rebranding study for a pizzeria, with a chef mascot.': 'Estudo de rebranding retrô para uma pizzaria, com um pizzaiolo de mascote.',
   'A band logo that ended up on the stage banner.': 'Logo de banda que foi parar no banner do palco.',
+  'Fan art of Zé Carioca for the cover of my MPB playlist.': 'Fan art do Zé Carioca para a capa da minha playlist de MPB.',
   'An old-school flash study, drawn freehand on digital.': 'Estudo de flash old school, desenhado à mão livre no digital.',
   'A magician mascot, chrome lettering and a shirt for a DJ.': 'Um mago de mascote, lettering cromado e camiseta para um DJ.',
   'A concept identity for a Middle Eastern restaurant.': 'Identidade conceitual para um restaurante árabe.',
@@ -298,12 +313,24 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         slide.style.setProperty('--art-fill', `url("${post.image}")`);
       }
       const art=artworkButton({src:post.image, fullSrc:post.fullImage, alt:post.alt}, post.title);
+      if(post.cover){
+        // Copy and lettering on the left, the artwork framed on the right (same layout as the DJ Pierre video cover).
+        slide.classList.add('project-video-slide','video-cover','image-cover',post.cover.theme);
+        const copy=document.createElement('div'); copy.className='video-cover-copy';
+        const meta=document.createElement('p'); meta.className='video-cover-meta'; meta.textContent=t(post.cover.meta);
+        const title=document.createElement('p'); title.className='video-cover-title'; title.textContent=t(post.cover.title);
+        const lettering=document.createElement('img'); lettering.className='video-cover-lettering'; lettering.src=post.cover.lettering; lettering.alt=''; lettering.loading='lazy'; lettering.decoding='async';
+        copy.append(meta,title,lettering);
+        art.classList.add('video-cover-frame');
+        slide.append(copy,art);
+      } else {
       if(post.squareLogo){
         art.classList.add('square-logo-art');
         const frame=document.createElement('span');frame.className='square-logo-frame';
         frame.append(art.querySelector('img'));art.append(frame);
       }
       slide.append(art);
+      }
     } else {
       const copy = document.createElement('div'); copy.className = 'slide-copy';
       const title = document.createElement('h3'); title.textContent = post.title;
