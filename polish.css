@@ -64,3 +64,15 @@
 .presentation [data-carousel="projects"]:has(.ze-cover[aria-hidden="false"]) .carousel-dot[aria-current="true"]::after{background:#ffd21f}
 .ze-cover .video-cover-copy{align-self:stretch}
 @media(max-width:760px){.image-cover .video-cover-frame{height:100%;width:auto;max-width:100%;border:0}}
+.send-toast{position:fixed;left:50%;bottom:24px;z-index:1000;max-width:calc(100% - 32px);padding:14px 20px 14px 44px;background:#000;color:#fff;font:700 14px/1.35 Arial,sans-serif;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .2s ease,transform .25s ease}
+.send-toast::before{content:"";position:absolute;left:18px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--red)}
+.send-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.send-toast{transition:opacity .2s ease;transform:translate(-50%,0)}}
+@media(max-width:760px){.send-toast{bottom:16px;width:calc(100% - 32px);font-size:13px}}
+/* Carousel dots in the Matadouro style: 10px dots, the current one stretches into a 28px pill. Colours stay per slide. */
+.carousel .carousel-dots{gap:0}
+.carousel .carousel-dot{width:auto;padding:0 5px}
+.carousel .carousel-dot::after{width:10px;height:10px;border-radius:5px;transform:none;transition:width .2s ease,background .2s ease}
+.carousel .carousel-dot[aria-current=true]::after{width:28px;transform:none}
+@media(prefers-reduced-motion:reduce){.carousel .carousel-dot::after{transition:none}}
+.presentation.mobile-flow .carousel .carousel-dot{width:auto;padding:0 5px}

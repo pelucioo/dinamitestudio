@@ -205,6 +205,9 @@
     'Sending your message…': 'Enviando sua mensagem…',
     'Message sent! Thank you for getting in touch.': 'Mensagem enviada! Obrigado pelo contato.',
     'Your message is saved here.': 'Sua mensagem continua salva aqui.',
+    'Contact from the website': 'Contato pelo site',
+    'Send it by email instead': 'Enviar por e-mail',
+    'The message could not be sent through the site right now. It is still saved here.': 'Não deu para enviar pelo site agora. Sua mensagem continua salva aqui.',
     'The service took too long to respond. Delivery could not be confirmed. Your message is saved here; please try again or use the email above.': 'O serviço demorou demais para responder e não foi possível confirmar o envio. Sua mensagem continua salva aqui; tente de novo ou use o e-mail acima.',
     'The connection could not be completed. Your message is saved here. Check your connection and try again.': 'Não foi possível concluir a conexão. Sua mensagem continua salva aqui. Verifique sua internet e tente de novo.'
   };
