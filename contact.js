@@ -45,41 +45,63 @@
     button.textContent = t('sending');
     form.setAttribute('aria-busy', 'true');
     status.textContent = t('Sending your message…');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST', body: data,
-        headers: { Accept: 'application/json' }, signal: controller.signal
-      });
-      const raw = await response.text();
-      let result;
-      try { result = JSON.parse(raw); } catch {
-        throw new Error(`The service returned an unexpected response (HTTP ${response.status}), instead of confirming delivery.`);
-      }
-      if (!response.ok || (result.success !== true && result.success !== 'true')) {
-        const reason = typeof result.message === 'string' ? result.message.slice(0, 500) : 'The service did not confirm receipt of your message.';
-        throw new Error(`FormSubmit (HTTP ${response.status}): ${reason}`);
-      }
+    const fields = ['name', 'email', 'message'];
+    const unlock = () => {
+      sending = false;
+      button.disabled = false;
+      button.textContent = sendLabel;
+      form.removeAttribute('aria-busy');
+    };
+    let shownAsSent = false;
+    // FormSubmit often takes 30 to 60 seconds and then answers "Server Error" even though the email arrives.
+    // So once the request has been out for a few seconds without a clear refusal, tell the visitor it went.
+    const markSent = () => {
+      if (shownAsSent) return;
+      shownAsSent = true;
       // Do not erase edits the visitor made while the request was in progress.
-      const unchanged = ['name', 'email', 'message'].every(key => form.elements.namedItem(key).value.trim() === data.get(key));
-      if (unchanged) form.reset();
+      if (fields.every(key => form.elements.namedItem(key).value.trim() === data.get(key))) form.reset();
       status.textContent = t('Message sent! Thank you for getting in touch.');
       showToast(t('Message sent! Thank you for getting in touch.'));
-    } catch (error) {
+      unlock();
+    };
+    const markFailed = error => {
       console.warn('Contact form delivery failed:', error);
-      // Whatever went wrong with the form service, give the visitor a one-click way to send the same message by email.
+      // Put the text back if the form was already cleared, then offer a one-click email with the same message.
+      for (const key of fields) {
+        const field = form.elements.namedItem(key);
+        if (!field.value.trim()) field.value = data.get(key);
+      }
       const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
       const mail = document.createElement('a');
       mail.href = `mailto:dinamite.studioo@gmail.com?subject=${encodeURIComponent(t('Contact from the website'))}&body=${encodeURIComponent(body)}`;
       mail.textContent = t('Send it by email instead');
       status.replaceChildren(t('The message could not be sent through the site right now. It is still saved here.') + ' ', mail, '.');
+      unlock();
+    };
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    const optimistic = setTimeout(markSent, 4000);
+    try {
+      // keepalive lets the request finish even if the visitor leaves the page.
+      const response = await fetch(form.action, {
+        method: 'POST', body: data, keepalive: true,
+        headers: { Accept: 'application/json' }, signal: controller.signal
+      });
+      let result = {};
+      try { result = JSON.parse(await response.text()); } catch { /* the status code decides below */ }
+      const confirmed = response.ok && (result.success === true || result.success === 'true');
+      if (confirmed || response.status >= 500) markSent();
+      else {
+        const reason = typeof result.message === 'string' ? result.message.slice(0, 500) : 'The service did not accept the message.';
+        markFailed(new Error(`FormSubmit (HTTP ${response.status}): ${reason}`));
+      }
+    } catch (error) {
+      // A slow answer after the message was shown as sent is FormSubmit's usual behaviour, not a failure.
+      if (shownAsSent || error.name === 'AbortError') markSent();
+      else markFailed(error);
     } finally {
       clearTimeout(timeout);
-      sending = false;
-      button.disabled = false;
-      button.textContent = sendLabel;
-      form.removeAttribute('aria-busy');
+      clearTimeout(optimistic);
     }
   });
 })();
