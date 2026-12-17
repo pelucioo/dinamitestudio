@@ -174,6 +174,19 @@ Throughout every important stage of the project, Pelucio kept us updated, shared
 
 We couldn't be happier with our new logo. Thank you, Pelucio, for your outstanding work. We wholeheartedly recommend you to anyone looking for a talented, reliable, and passionate graphic artist!`
 });
+// Portuguese versions of the reviews, matched by slide title.
+const feedbackPt = {
+  'Feedback 01': 'Estou muito feliz com o resultado. Senti que o design foi muito bem executado e que você se comunicou de forma rápida e clara. Todas as sugestões e alterações foram recebidas com boa vontade, e gostei muito de como você trabalhou as cores ao longo da arte, como os vasos roxo e verde refletidos na cor dos olhos.\n\nAgradeço pelo trabalho e pela ajuda para tirar esse projeto do papel!',
+  'Rep Gringa': 'Eu que agradeço, meu rei, a arte ficou muito boa. Sinceramente, de coração, com certeza vamos te chamar de novo para criar mais peças assim.',
+  'Tiger Slap': `Tivemos muita sorte de encontrar o Pedro Lucas Silva de Araújo (Pelucio) para criar o logo da nossa banda. Depois de conversar com vários artistas, ele apareceu no momento certo e nos ajudou a seguir com confiança depois de uma busca que tinha ficado bem confusa.
+
+O que chamou atenção logo de cara foi o jeito profissional e organizado dele, a comunicação clara e direta e o cuidado genuíno em entender nossas ideias e pedidos. Trabalhar com ele foi tranquilo do começo ao fim: o tipo de parceria que você espera quando contrata um profissional de verdade.
+
+Em todas as etapas importantes do projeto, o Pelucio nos manteve atualizados, mostrou o andamento e pediu nossa opinião. Nunca parecia que estávamos só esperando o resultado final; nos sentimos parte do processo criativo do início ao fim. Dá para ver que ele se importa de verdade com o caminho e com o resultado, e essa dedicação aparece claramente no design final.
+
+Não poderíamos estar mais felizes com nosso novo logo. Obrigado, Pelucio, pelo trabalho excelente. Recomendamos você de coração para quem procura um artista gráfico talentoso, confiável e apaixonado pelo que faz!`
+};
+if (siteLang === 'pt') carouselPosts.feedback.forEach(post => { if (feedbackPt[post.title]) post.quote = feedbackPt[post.title]; });
 
 const descriptionsPt = {
   'Three logos for one name: lettering, monogram and symbol.': 'Três logos para um nome: lettering, monograma e símbolo.',
