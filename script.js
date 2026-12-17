@@ -173,8 +173,16 @@ Throughout every important stage of the project, Pelucio kept us updated, shared
 
 We couldn't be happier with our new logo. Thank you, Pelucio, for your outstanding work. We wholeheartedly recommend you to anyone looking for a talented, reliable, and passionate graphic artist!`
 });
+carouselPosts.feedback.push({
+  image:'assets/projects/nuhnik/capa.webp', title:'NuhNik', author:'Nikolas - NuhNik',
+  alt:'NuhNik logos on black: the NN monogram, a skeleton hand gripping a lightning bolt and the Nuh Nik starburst lettering.',
+  fullArtwork:true,
+  quote:'Man, it turned out exactly how I wanted. Damn! It came out just like we agreed, just like we talked about. I really liked the ideas you suggested, some of the details about the identity. I think you added a lot, dude. Thanks so much!!!\n\nAnd soon we’re moving on to part 2 of this project.'
+});
+
 // Portuguese versions of the reviews, matched by slide title.
 const feedbackPt = {
+  'NuhNik': 'Nuh mano, ficou do jeito que eu queria. PQP! Ficou do jeito que a gente combinou, do que a gente conversou. Gostei muito das ideias que você sugeriu, de alguns detalhes a respeito da identidade. Acho que tu agregou demais, velho. Valeu demais!!!\n\nE futuramente já vamos para a parte 2 desse projeto.',
   'Feedback 01': 'Estou muito feliz com o resultado. Senti que o design foi muito bem executado e que você se comunicou de forma rápida e clara. Todas as sugestões e alterações foram recebidas com boa vontade, e gostei muito de como você trabalhou as cores ao longo da arte, como os vasos roxo e verde refletidos na cor dos olhos.\n\nAgradeço pelo trabalho e pela ajuda para tirar esse projeto do papel!',
   'Rep Gringa': 'Eu que agradeço, meu rei, a arte ficou muito boa. Sinceramente, de coração, com certeza vamos te chamar de novo para criar mais peças assim.',
   'Tiger Slap': `Tivemos muita sorte de encontrar o Pedro Lucas Silva de Araújo (Pelucio) para criar o logo da nossa banda. Depois de conversar com vários artistas, ele apareceu no momento certo e nos ajudou a seguir com confiança depois de uma busca que tinha ficado bem confusa.
