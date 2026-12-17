@@ -171,6 +171,8 @@
     rcCastLabel: 'A coleção', rcCastTitle: 'Um personagem por camiseta.',
     rcCastText: 'Um palhaço com balão, um frasco que anda, um globo e uma criatura espacial.',
     rcClown: 'Palhaço', rcFlask: 'Frasco', rcGlobe: 'Globo', rcSpace: 'Espaço',
+    rcArtLabel: 'As artes', rcArtTitle: 'A arte por trás de cada camiseta.',
+    rcArtText: 'Cada personagem desenhado sozinho, com o lettering que acompanha.',
     rcEndKicker: 'Projeto experimental · Logo + personagens + camisetas', rcCredit: 'Projeto experimental por Pedro Lucas / Pelucio', rcFooter: 'Logo e camisetas / RCS',
     zeTitle: 'Zé Carioca · Capa de playlist · Dinamite Studio',
     zeDescription: 'Zé Carioca pelo Dinamite Studio: fan art do Zé Carioca no Rio de Janeiro, feita para a capa de uma playlist de MPB. Rascunho, arte-final, cor e a capa no Spotify.',
