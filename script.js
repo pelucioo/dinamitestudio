@@ -159,8 +159,7 @@ const feedbackQuotes = [
 ];
 carouselPosts.feedback = carouselPosts.feedback.slice(0,3)
   // Only testimonials with both the text and the client's name are shown.
-  // Liver mascot: write the client's name in place of '' to show it again.
-  .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['','@REP_GRINGA','@DJPIERREBOM'][index]}))
+  .map((post,index) => ({...post, quote:feedbackQuotes[index], author:['Dallas Sprout','@REP_GRINGA','@DJPIERREBOM'][index]}))
   .filter(post => post.quote && post.author);
 carouselPosts.feedback.push({
   image:'assets/band-logo-feedback.webp', title:'Tiger Slap', author:'Alessandro - Tiger Slap',
