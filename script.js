@@ -127,11 +127,23 @@ carouselPosts.projects.push({
     {src:'assets/projects/ze-carioca/cor.webp',alt:'Zé Carioca in color inside a dark green circle with yellow MPB script lettering.'}
   ]
 });
+carouselPosts.projects.push({
+  page:'websites.html', title:'Websites', description:'Websites I designed and coded, live right now.',
+  image:'assets/projects/websites/capa.webp', fullImage:'assets/projects/websites/capa.webp',
+  alt:'Two websites on yellow: República Matadouro and Enactus São Carlos in browser windows, with a phone in front.',
+  background:'#ffb800',
+  gallery:[
+    {src:'assets/projects/websites/tile-matadouro.webp',alt:'República Matadouro website: the residents in a group photo under the menu.'},
+    {src:'assets/projects/websites/tile-enactus.webp',alt:'Enactus São Carlos website: students lifting trophies.'},
+    {src:'assets/projects/websites/tile-phone.webp',alt:'The Enactus website on a phone, on yellow.'}
+  ]
+});
 // Display order: open with the strongest pieces and alternate styles (black / colour / paper).
-const projectOrder = ['NuhNik','Citta Della Pizzaria','Tiger Slap','Zé Carioca','Tattoo Flash','DJ Pierre','Camel Club · Dunas Bar','RCS · Resenha é Coisa Séria'];
+const projectOrder = ['NuhNik','Websites','Citta Della Pizzaria','Tiger Slap','Zé Carioca','Tattoo Flash','DJ Pierre','Camel Club · Dunas Bar','RCS · Resenha é Coisa Séria'];
 // Caption under the main carousel, in plain words (Portuguese in descriptionsPt).
 const projectCopy = {
   'NuhNik':'Three logos for one name: lettering, monogram and symbol.',
+  'Websites':'Websites I designed and coded, live right now.',
   'Citta Della Pizzaria':'A retro rebranding study for a pizzeria, with a chef mascot.',
   'Tiger Slap':'A band logo that ended up on the stage banner.',
   'Zé Carioca':'Fan art of Zé Carioca for the cover of my MPB playlist.',
@@ -196,6 +208,7 @@ Não poderíamos estar mais felizes com nosso novo logo. Obrigado, Pelucio, pelo
 if (siteLang === 'pt') carouselPosts.feedback.forEach(post => { if (feedbackPt[post.title]) post.quote = feedbackPt[post.title]; });
 
 const descriptionsPt = {
+  'Websites I designed and coded, live right now.': 'Sites que desenhei e programei, no ar agora.',
   'Three logos for one name: lettering, monogram and symbol.': 'Três logos para um nome: lettering, monograma e símbolo.',
   'A retro rebranding study for a pizzeria, with a chef mascot.': 'Estudo de rebranding retrô para uma pizzaria, com um pizzaiolo de mascote.',
   'A band logo that ended up on the stage banner.': 'Logo de banda que foi parar no banner do palco.',
