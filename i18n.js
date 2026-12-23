@@ -198,8 +198,8 @@
     dWeb: 'Sites que desenhei e programei, no ar agora.',
     wbKind: 'Design e código', wbHeroTitle: 'Eu crio sites completos.',
     wbHeroText: 'Desenho as páginas e escrevo o código. Estes dois estão no ar agora: role para ver cada um se mexer, ou abra o site de verdade.',
-    wbMatKind: 'República estudantil', wbMatText: 'A República Matadouro é uma casa de estudantes em São Carlos, aberta desde 1991. O site conta a história, mostra os quartos e os eventos e deixa quem quer morar lá agendar uma visita.',
-    wbEnaKind: 'Grupo estudantil', wbEnaText: 'A Enactus São Carlos é um grupo de estudantes da USP que cria negócios sociais com comunidades da região. O site apresenta os projetos, o time e os resultados, e convida gente nova a participar.',
+    wbMatKind: 'Projeto pessoal', wbMatText: 'Um projeto pessoal para a República Matadouro, uma casa de estudantes em São Carlos, aberta desde 1991. O site conta a história, mostra os quartos e os eventos e deixa quem quer morar lá agendar uma visita.',
+    wbEnaKind: 'Projeto de extensão', wbEnaText: 'A Enactus São Carlos é um projeto de extensão da USP que cria negócios sociais com comunidades da região. Sou o diretor de marketing do time. O site apresenta os projetos, o time e os resultados, e convida gente nova a participar.',
     wbVisit: 'Visitar o site',
     wbEndKicker: 'Design + código · Computador + celular', wbEndTitle: 'Precisa de um site?', wbCredit: 'Design e código por Pedro Lucas / Pelucio', wbFooter: 'Design e código / Sites',
     // Carousels
