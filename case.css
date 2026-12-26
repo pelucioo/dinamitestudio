@@ -458,3 +458,36 @@ body.case.theme-index{background:#f9f8f4;color:#111}
 }
 @media(min-width:761px) and (max-width:1000px){.case-header .lang-toggle{right:8px}}
 @media(max-width:760px){.case-footer{flex-wrap:wrap;gap:6px 16px;font-size:13px;letter-spacing:.02em}}
+
+/* Text and layout review (Dec 2026) */
+/* Larger reading text, captions and labels */
+.cs p{font-size:clamp(17px,1.4vw,21px);line-height:1.65}
+.cs figcaption{font-size:16px;letter-spacing:.02em}
+.cs-scope,.cs-type{font-size:16px!important}
+.pi-desc{font-size:17px}.has-page .pi-go{font-size:16px}
+/* The strip above each section says what the section is; the project name stays in the hero only */
+.cs-meta{grid-template-columns:1fr auto;font-size:15px}
+.cs-hero .cs-meta>span:last-child,.wb-hero .cs-meta>span:last-child{display:none}
+body:not(.theme-web) .cs:not(.cs-hero) .cs-meta>span:first-child{display:none}
+.theme-web .cs:not(.wb-hero) .cs-meta>span:last-child{display:none}
+/* Headings share the row evenly with the text, so they break in two lines and not three */
+.cs-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+:is(.cs-split,.cs-two) h2{font-size:clamp(30px,3.2vw,48px);line-height:1.06}
+.cs-solo{font-size:clamp(30px,3.6vw,52px)}
+/* Closing block: invitation, button, credit, in one column */
+.cs-end .cs-split{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.cs-end .cs-split>div:first-child:not(.cs-end-links){display:contents}
+.cs-end h2{font-size:clamp(36px,5.4vw,80px);line-height:1;max-width:15em}
+.cs-end .cs-end-links{order:1;padding-top:0}
+.cs-end .cs-credit,.cs-end .cs-note{order:2;margin-top:0!important;font-size:17px}
+/* Flat, square finish everywhere */
+.zc-swatches li::before{border-radius:0;box-shadow:none;outline:1px solid rgba(23,75,47,.18);outline-offset:-1px}
+.theme-ze .cs-hero .cs-ze-poster{box-shadow:none!important}
+.wb-browser,.cs.dark .wb-browser{border-width:2px;box-shadow:none}
+.theme-camel .cs-blocks .is-white{background:#fff;outline:1px solid #dcdcdc;outline-offset:-1px}
+@media(max-width:760px){
+  .cs-meta{font-size:14px}
+  .cs-meta span:nth-child(2){display:inline}
+  .cs-split,.cs-two{grid-template-columns:1fr}
+}
+@media(min-width:761px){.wb-hero h1{font-size:clamp(36px,4.6vw,66px)}}

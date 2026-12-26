@@ -34,7 +34,7 @@
 .site.presentation .portrait{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .site.presentation .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .site.presentation .tools{position:absolute;left:24px;bottom:24px;display:flex;flex-direction:row;gap:12px;margin:0}
-.site.presentation .tools li{padding:5px;background:#f9f8f4}
+.site.presentation .tools li{padding:0;background:none}
 .site.presentation .tools img{width:44px;height:44px}
 .site.presentation .bio{align-self:center;max-width:860px;padding:32px clamp(24px,5vw,88px)}
 .site.presentation .bio h1{font-size:clamp(44px,5.6vw,96px);line-height:1;margin-bottom:28px;text-wrap:balance}
@@ -162,3 +162,10 @@
 .art-viewer .viewer-close::after{transform:rotate(-45deg)}
 .art-viewer .viewer-close:hover{background:none;color:var(--yellow)}
 .art-viewer .viewer-close:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+
+/* NuhNik wordmark tile: the whole star, tips included */
+.site.presentation .project-tile img[src*="nuhnik/escrita"]{object-fit:contain;padding:14px;background:#030303}
+
+/* Tool icons: one matching set, the rounded corner is part of the image */
+.site.presentation .tools img{width:54px;height:54px;border-radius:0}
+@media(max-width:760px){.site.presentation .tools img{width:46px;height:46px}}

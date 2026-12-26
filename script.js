@@ -153,6 +153,8 @@ const projectCopy = {
   'RCS · Resenha é Coisa Séria':'My own experiment: a monogram and a T-shirt collection.'
 };
 carouselPosts.projects.forEach(post => { if (projectCopy[post.title]) post.description = projectCopy[post.title]; });
+// Name shown to the visitor: only the websites page has a translated one.
+const shownTitle = post => post.title === 'Websites' && siteLang === 'pt' ? t('titleWebsites') : post.title;
 carouselPosts.projects.sort((a,b) => {
   const ia = projectOrder.indexOf(a.title), ib = projectOrder.indexOf(b.title);
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -276,7 +278,7 @@ const artworkButton = (image, title) => {
 const projectPageLink = post => {
   const link = document.createElement('a');
   link.className = 'project-page-link'; link.href = post.page; // same tab: the project page keeps the site menu
-  link.setAttribute('aria-label', `${t('viewProject')}: ${post.title}`);
+  link.setAttribute('aria-label', `${t('viewProject')}: ${shownTitle(post)}`);
   const label = document.createElement('span'); label.className = 'project-page-label';
   label.textContent = `${t('viewProject')} ↗`;
   link.append(label);
@@ -293,14 +295,14 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     slide.className = 'carousel-slide';
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
-    slide.setAttribute('aria-label', t('of', {n:index + 1, total:posts.length, title:post.title}));
+    slide.setAttribute('aria-label', t('of', {n:index + 1, total:posts.length, title:shownTitle(post)}));
     if (post.video) {
       slide.classList.add('project-video-slide');
       const video=document.createElement('video');
       video.poster=portfolioImageSources[post.poster]?.find(v=>v.width===960)?.src || post.poster; video.controls=false;
       video.playsInline=true; video.preload='none';
       video.muted=true; video.defaultMuted=true; video.loop=true; video.autoplay=true;
-      video.setAttribute('aria-label',`${post.title}: project video`);
+      video.setAttribute('aria-label',`${shownTitle(post)}: project video`);
       if (post.cover) {
         // A designed cover (like the stage slide of the project page) instead of the video floating on white.
         slide.classList.add('video-cover');
@@ -328,7 +330,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       slide.classList.add('feedback-story');
       if(post.fullArtwork) slide.classList.add('feedback-full-art');
       if(post.longQuote) slide.classList.add('feedback-long');
-      const art = artworkButton({src:post.image, alt:post.alt}, post.title);
+      const art = artworkButton({src:post.image, alt:post.alt}, shownTitle(post));
       art.classList.add('feedback-art');
       const copy = document.createElement('div'); copy.className = 'feedback-copy';
       if(post.longQuote) { copy.tabIndex=0; copy.setAttribute('role','region'); copy.setAttribute('aria-label',t('fullTestimonial')); }
@@ -345,7 +347,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         slide.classList.add('extended-art-background');
         slide.style.setProperty('--art-fill', `url("${post.image}")`);
       }
-      const art=artworkButton({src:post.image, fullSrc:post.fullImage, alt:post.alt}, post.title);
+      const art=artworkButton({src:post.image, fullSrc:post.fullImage, alt:post.alt}, shownTitle(post));
       if(post.cover){
         // Copy and lettering on the left, the artwork framed on the right (same layout as the DJ Pierre video cover).
         slide.classList.add('project-video-slide','video-cover','image-cover',post.cover.theme);
@@ -366,7 +368,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       }
     } else {
       const copy = document.createElement('div'); copy.className = 'slide-copy';
-      const title = document.createElement('h3'); title.textContent = post.title;
+      const title = document.createElement('h3'); title.textContent = shownTitle(post);
       const description = document.createElement(post.quote ? 'blockquote' : 'p');
       description.textContent = post.quote || t('comingSoon');
       if (post.quote) { copy.classList.add('testimonial'); copy.append(description); }
@@ -405,7 +407,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     const caption = document.querySelector(`[data-caption="${carousel.dataset.carousel}"]`);
     if (caption) {
       const titleEl = caption.querySelector('.project-title') || caption.querySelector('span');
-      titleEl.textContent = posts[current].title;
+      titleEl.textContent = shownTitle(posts[current]);
       caption.querySelector('p').textContent = describe(posts[current]);
       // Counter and "next project" button make the other projects visible without guessing at the arrows.
       const count = caption.querySelector('.project-count');
@@ -413,7 +415,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const nextProject = caption.querySelector('.next-project');
       if (nextProject && posts.length > 1) {
         nextProject.hidden = false;
-        nextProject.textContent = `${t('nextProject', {title:posts[(current + 1) % posts.length].title})} ›`;
+        nextProject.textContent = `${t('nextProject', {title:shownTitle(posts[(current + 1) % posts.length])})} ›`;
         nextProject.onclick = () => show(current + 1);
       }
     }
@@ -421,18 +423,18 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     if (carousel.dataset.carousel === 'projects') {
       const heading = document.getElementById('projects-heading');
       // The display font has no accented capitals, so the heading drops the accents (the caption keeps them).
-      if (heading) heading.textContent = posts[current].title.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if (heading) heading.textContent = shownTitle(posts[current]).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     }
     if (carousel.dataset.carousel === 'featured') {
       document.querySelectorAll('.featured-thumb').forEach((tile, i) => {
         const index = (current + i) % posts.length;
         const post = posts[index];
         tile.removeAttribute('aria-hidden'); tile.dataset.project = String(current);
-        tile.setAttribute('aria-label', post.title);
+        tile.setAttribute('aria-label', shownTitle(post));
         tile.classList.toggle('is-selected', i === 0);
         tile.replaceChildren();
         tile.style.setProperty('--art-background', post.background);
-        const button = artworkButton({src:post.image, fullSrc:post.fullImage, alt:post.alt}, post.title);
+        const button = artworkButton({src:post.image, fullSrc:post.fullImage, alt:post.alt}, shownTitle(post));
         button.addEventListener('click', () => { show(index); viewerTrigger = carousel; });
         tile.append(button);
       });
@@ -442,18 +444,18 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const gallery = post.gallery || [{src:post.image, fullSrc:post.fullImage, alt:post.alt}];
       document.querySelectorAll('.project-tile').forEach((tile,i) => {
         tile.removeAttribute('aria-hidden');tile.dataset.project=String(current);
-        tile.setAttribute('aria-label',`${post.title}: ${t('artwork')} ${i+1}`);
+        tile.setAttribute('aria-label',`${shownTitle(post)}: ${t('artwork')} ${i+1}`);
         tile.replaceChildren();
         // The last tile is always the way into the project page (the big frame has no button of its own).
         if(post.page && i===3) {
           tile.removeAttribute('aria-label');
           const link=document.createElement('a');link.className='tile-project-link';link.href=post.page;
-          link.setAttribute('aria-label',`${t('viewProject')}: ${post.title}`);
+          link.setAttribute('aria-label',`${t('viewProject')}: ${shownTitle(post)}`);
           link.innerHTML='<span></span><b aria-hidden="true">↗</b>';link.firstChild.textContent=t('viewProject');
           tile.append(link);
         }
         else if(gallery[i]) {
-          const art=artworkButton(gallery[i],`${post.title}: ${t('artwork')} ${i+1}`);
+          const art=artworkButton(gallery[i],`${shownTitle(post)}: ${t('artwork')} ${i+1}`);
           art.querySelector('img').sizes='(max-width: 760px) calc((100vw - 44px)/2), 25vw';
           tile.append(art);
         }
@@ -465,10 +467,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         }
       });
     }
-    if (announce) status.textContent = t('of', {n:current + 1, total:posts.length, title:posts[current].title});
+    if (announce) status.textContent = t('of', {n:current + 1, total:posts.length, title:shownTitle(posts[current])});
   };
   posts.forEach((post, i) => {
-    const dot = createButton(t('goTo', {n:i + 1, title:post.title}), 'carousel-dot', '');
+    const dot = createButton(t('goTo', {n:i + 1, title:shownTitle(post)}), 'carousel-dot', '');
     dot.addEventListener('click', () => show(i)); dots.append(dot);
   });
   carousel.addEventListener('keydown', event => {
