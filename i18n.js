@@ -203,6 +203,7 @@
     wbVisit: 'Visitar o site',
     wbEndKicker: 'Design + código · Computador + celular', wbEndTitle: 'Precisa de um site?', wbCredit: 'Design e código por Pedro Lucas / Pelucio', wbFooter: 'Design e código / Sites',
     nnEndTitle: 'Quer um logo assim?',
+    nnClientLabel: 'Palavra do cliente', nnQuote: '“Nuh mano, ficou do jeito que eu queria. […] Gostei muito das ideias que você sugeriu, de alguns detalhes a respeito da identidade. Acho que tu agregou demais, velho.”',
     ccEndTitle: 'Quer um mascote para a sua marca?',
     tfEndTitle: 'Quer um desenho assim?',
     tsEndTitle: 'Sua banda precisa de um logo?',
