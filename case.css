@@ -428,3 +428,33 @@ body.case.theme-index{background:#f9f8f4;color:#111}
   .wb-phone{width:38%;right:14px}
   .wb-flip .wb-phone{left:14px}
 }
+
+/* Brand pass (Dec 2026): same header paper as the home page; bigger project covers, three per row,
+   with one quiet link per card instead of nine identical buttons. */
+::selection{background:#ffb800;color:#111}
+.case-header{background:#f9f8f4}
+.lang-toggle span,.lang-toggle button{color:#5c5c5c}
+.lang-toggle button[aria-pressed="true"]{color:#000}
+.theme-index .index-head .cs-kicker{display:none}
+.index-head h1{font-size:clamp(48px,8vw,120px);line-height:.95}
+.index-head p{font-size:clamp(17px,1.5vw,21px)}
+.has-page .pi-go,.has-page a:hover .pi-go{min-height:32px;padding:0;background:none;color:#111;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.has-page a:hover .pi-go{color:#c4101b}
+.pi-title{font-size:clamp(23px,2vw,30px)}
+.pi-desc{font-size:16px}
+.pi-cta-text{font:700 clamp(24px,2.6vw,40px)/1.1 Eagle,'Arial Black',sans-serif;text-transform:uppercase;text-wrap:balance}
+.pi-cta-go{font-size:17px}
+@media(min-width:1000px){
+  .project-index{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+  .pi-cta{grid-column:1/-1}
+  .pi-cta a{flex-direction:row;align-items:center;min-height:0;padding:44px 40px}
+  .pi-cta-text{max-width:22em}
+  .pi-cta-go{align-self:center;flex:none}
+}
+@media(min-width:761px) and (max-width:1000px){
+  .case-header nav{gap:10px}
+  .case-header .case-brand img{width:130px}
+  .case-header .nav-link{font-size:12px}
+}
+@media(min-width:761px) and (max-width:1000px){.case-header .lang-toggle{right:8px}}
+@media(max-width:760px){.case-footer{flex-wrap:wrap;gap:6px 16px;font-size:13px;letter-spacing:.02em}}

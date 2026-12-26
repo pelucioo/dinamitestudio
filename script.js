@@ -238,7 +238,7 @@ const viewer = document.createElement('dialog');
 viewer.className = 'art-viewer';
 viewer.setAttribute('aria-label', 'Artwork preview');
 const closeViewer = document.createElement('button');
-closeViewer.type = 'button'; closeViewer.className = 'viewer-close'; closeViewer.textContent = t('close');
+closeViewer.type = 'button'; closeViewer.className = 'viewer-close'; closeViewer.setAttribute('aria-label', t('close'));
 const viewerImage = document.createElement('img');
 viewerImage.alt = '';
 viewer.append(closeViewer, viewerImage); document.body.append(viewer);
@@ -386,18 +386,21 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     button.className = className; button.setAttribute('aria-label', label);
     button.textContent = text; return button;
   };
-  const prev = createButton(t('previous'), 'carousel-arrow previous', '‹');
-  const next = createButton(t('next'), 'carousel-arrow next', '›');
   const dots = document.createElement('div'); dots.className = 'carousel-dots';
   dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', t('choose'));
   const status = document.createElement('p'); status.className = 'sr-only';
   status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true');
   let current = 0;
+  // The first slide sits at the left edge, the last at the right, the others in the middle with a neighbour on each side.
+  // --step and --side come from brand.css.
+  const restPosition = () => `calc(${-current} * var(--step, 100%) + ${current === 0 ? 0 : current === posts.length - 1 ? 2 : 1} * var(--side, 0px))`;
   const show = (index, announce = true) => {
     current = (index + posts.length) % posts.length;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    slides.forEach((slide, i) => { slide.inert = i !== current; slide.setAttribute('aria-hidden', String(i !== current)); });
+    track.style.transform = `translateX(${restPosition()})`;
+    slides.forEach((slide, i) => { slide.inert = i !== current; slide.setAttribute('aria-hidden', String(i !== current)); slide.classList.toggle('is-before', i < current); });
     [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+    // Load this slide's art and its neighbours' now, so none of them shows up blank.
+    [current - 1, current, current + 1].forEach(i => slides[i]?.querySelectorAll('img[loading=lazy]').forEach(img => { img.loading = 'eager'; }));
     carousel.dataset.index = String(current);
     const caption = document.querySelector(`[data-caption="${carousel.dataset.carousel}"]`);
     if (caption) {
@@ -468,25 +471,53 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
     const dot = createButton(t('goTo', {n:i + 1, title:post.title}), 'carousel-dot', '');
     dot.addEventListener('click', () => show(i)); dots.append(dot);
   });
-  prev.addEventListener('click', () => show(current - 1));
-  next.addEventListener('click', () => show(current + 1));
   carousel.addEventListener('keydown', event => {
     if(event.target.closest('video')) return;
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     show(event.key === 'Home' ? 0 : event.key === 'End' ? posts.length - 1 : current + (event.key === 'ArrowRight' ? 1 : -1));
   });
-  let touchStart = null;
-  carousel.addEventListener('touchstart', event => { touchStart = event.target.closest('video') ? null : {x:event.changedTouches[0].clientX,y:event.changedTouches[0].clientY}; }, {passive:true});
-  carousel.addEventListener('touchend', event => {
-    if (!touchStart) return;
-    const dx = event.changedTouches[0].clientX - touchStart.x;
-    const dy = event.changedTouches[0].clientY - touchStart.y;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
-    touchStart = null;
-  }, {passive:true});
-  carousel.addEventListener('touchcancel', () => { touchStart = null; });
-  carousel.append(track, prev, next, dots, status);
+  // No arrows: the edge of the next slide shows at the side. Click it, or drag / swipe the carousel.
+  let drag = null, justDragged = false;
+  carousel.addEventListener('pointerdown', event => {
+    justDragged = false;
+    if (event.button || !event.isPrimary || event.target.closest('.carousel-dots')) return;
+    // With a mouse, the review text stays selectable.
+    if (event.pointerType === 'mouse' && event.target.closest('.feedback-copy')) return;
+    drag = {x:event.clientX, y:event.clientY, id:event.pointerId, moving:false};
+  });
+  carousel.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moving) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.moving = true; carousel.setPointerCapture(drag.id); carousel.classList.add('is-dragging');
+    }
+    track.style.transform = `translateX(calc(${restPosition()} + ${dx}px))`;
+  });
+  const endDrag = (event, cancelled) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const {moving, x} = drag, dx = event.clientX - x;
+    drag = null; carousel.classList.remove('is-dragging');
+    if (!moving) return;
+    justDragged = true; setTimeout(() => { justDragged = false; }, 60);
+    if (!cancelled && Math.abs(dx) > 45) show(current + (dx < 0 ? 1 : -1));
+    else track.style.transform = `translateX(${restPosition()})`;
+  };
+  carousel.addEventListener('pointerup', event => endDrag(event, false));
+  carousel.addEventListener('pointercancel', event => endDrag(event, true));
+  carousel.addEventListener('click', event => { if (justDragged) { event.preventDefault(); event.stopPropagation(); } }, true);
+  // A click on either side strip goes that way. Measured from the resting layout, so quick clicks during the slide count too.
+  carousel.addEventListener('click', event => {
+    if (justDragged || !event.detail || event.target.closest('.carousel-dots')) return;
+    const box = carousel.getBoundingClientRect(), spare = box.width - slides[current].offsetWidth;
+    const left = current === 0 ? 0 : current === posts.length - 1 ? spare : spare / 2;
+    const x = event.clientX - box.left;
+    const step = x < left ? -1 : x > box.width - (spare - left) ? 1 : 0;
+    if (!step) return;
+    event.preventDefault(); event.stopPropagation(); show(current + step);
+  }, true);
+  carousel.append(track, dots, status);
   // The projects page links here as ?project=<name>: open the carousel on that project.
   const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const wanted = carousel.dataset.carousel === 'projects' ? new URLSearchParams(location.search).get('project') : null;

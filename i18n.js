@@ -205,7 +205,7 @@
     // Carousels
     previous: 'Anterior', next: 'Próximo', choose: 'Escolha um item',
     goTo: 'Ir para {n}: {title}', of: '{n} de {total}: {title}',
-    nextProject: 'Próximo: {title}', enlarge: 'Ampliar arte: {title}', close: 'Fechar ×',
+    nextProject: 'Próximo: {title}', enlarge: 'Ampliar arte: {title}', close: 'Fechar',
     artwork: 'arte', comingSoon: 'Em breve',
     fullTestimonial: 'Depoimento completo do cliente',
     // Contact form messages
@@ -225,7 +225,7 @@
   const en = {
     previous: 'Previous', next: 'Next', choose: 'Choose an item',
     goTo: 'Go to {n}: {title}', of: '{n} of {total}: {title}',
-    nextProject: 'Next: {title}', enlarge: 'Enlarge artwork: {title}', close: 'Close ×',
+    nextProject: 'Next: {title}', enlarge: 'Enlarge artwork: {title}', close: 'Close',
     artwork: 'artwork', comingSoon: 'Coming soon', sending: 'SENDING…',
     fullTestimonial: 'Full client review', viewProject: 'See the project',
     pierreCoverMeta: 'DJ Pierre · Live', pierreCoverTitle: 'The identity, live on stage.',
